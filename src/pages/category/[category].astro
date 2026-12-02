@@ -6,6 +6,7 @@ import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
 import { ALL_CATEGORY_SLUGS, getCategoryLabel, getUrlSlug } from '../../utils/categories';
+import { ISLANDS } from '../../data/island-map';
 
 export async function getStaticPaths() {
   return ALL_CATEGORY_SLUGS.map(category => ({ params: { category } }));
@@ -16,8 +17,10 @@ const label = getCategoryLabel(category);
 
 const allPosts = await getCollection('blog');
 const posts = allPosts
-  .filter(p => p.data.category === label)
+  .filter(p => p.data.category === label && (category !== 'sexual-health' || !p.data.product))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const picks = ISLANDS.find(island => island.id === category)!.featured.flatMap(slug =>
+  posts.filter(post => getUrlSlug(post).split('/').pop() === slug));
 ---
 
 <!doctype html>
@@ -30,7 +33,7 @@ const posts = allPosts
     <main>
       <header class="category-header">
         <p class="category-breadcrumb">
-          <a href="/knowledge/">knowledge</a>
+          <a href="/">健康島</a> / <a href="/knowledge/">知識庫</a>
           <span> / </span>
           <span>{label}</span>
         </p>
@@ -38,6 +41,16 @@ const posts = allPosts
         <p class="category-count">{posts.length} 篇文章</p>
       </header>
 
+      {picks.length > 0 && <section class="picks" aria-labelledby="pick-heading">
+        <h2 id="pick-heading">本站精選</h2>
+        <ul>{picks.map(post => <li><a href={`/blog/${getUrlSlug(post)}/`}>{post.data.title}</a></li>)}</ul>
+      </section>}
+      {posts.length > 0 && <div class="archive-head">
+        <h2>全部文章</h2>
+        <label id="order-label" hidden>發布日期
+          <select id="post-order"><option value="new">最新在前</option><option value="old">最早在前</option></select>
+        </label>
+      </div>}
       {posts.length === 0 ? (
         <p class="empty-state">此分類目前尚無文章。</p>
       ) : (
@@ -62,10 +75,27 @@ const posts = allPosts
       )}
     </main>
     <Footer />
+    <script>
+      const list = document.querySelector<HTMLUListElement>('.post-list');
+      const order = document.querySelector<HTMLSelectElement>('#post-order');
+      if (list && order) {
+        const newest = Array.from(list.children);
+        const sortPosts = () => list.replaceChildren(...(order.value === 'old' ? [...newest].reverse() : newest));
+        document.querySelector<HTMLElement>('#order-label')!.hidden = false;
+        order.addEventListener('change', sortPosts);
+        window.addEventListener('pageshow', sortPosts);
+      }
+    </script>
   </body>
 </html>
 
 <style>
+  .picks { background:#eff5ef; border-left:3px solid #267067; padding:1rem 1.35rem; margin-bottom:2rem; }
+  .picks h2, .archive-head h2 { margin:0; font-size:1.25rem; }
+  .picks ul { list-style:none; padding:0; margin:.5rem 0 0; }
+  .picks a { display:block; padding:.55rem 0; line-height:1.6; color:#154e47; }
+  .archive-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.6rem; padding-bottom:.75rem; }
+  .archive-head select { margin-left:.4rem; padding:.4rem; font:inherit; color:inherit; }
   main {
     max-width: 760px;
     margin: 0 auto;

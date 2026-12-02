@@ -1,3 +1,7 @@
+import { ROUTES } from '../data/island-routes';
+import { STATIONS } from '../utils/categories';
+import { createGuideAudio } from './island-guide-audio.js';
+
 // Foot positions on the sidewalks in the original 1672 × 941 illustration.
 // Retrace the same streets on the return trip so Jason never cuts across a building.
 const route = [
@@ -24,6 +28,55 @@ const control = document.querySelector<HTMLButtonElement>('.tour-toggle')!;
 let position = 0, direction = 1, dwell = .9;
 let target: number | null = null;
 let running = !reduced.matches, onScreen = false, frame = 0, previous = 0;
+const voice = document.querySelector<HTMLButtonElement>('.voice-toggle')!;
+const retry = document.querySelector<HTMLButtonElement>('.voice-retry')!;
+const status = document.querySelector<HTMLElement>('.tour-status')!;
+const audio = document.querySelector<HTMLAudioElement>('#jasonGuideAudio')!;
+const recordings = ROUTES.find(route => route.id === 'men')!.stations;
+let voiceEnabled = false, stationName = '';
+const player = createGuideAudio(audio, {
+  onState(state: string) {
+    status.textContent = state === 'playing' ? '正在導覽・' + stationName
+      : state === 'loading' ? '載入語音・' + stationName : '';
+    schedule();
+  },
+  onError(error: { name?: string } | null) {
+    if (error?.name === 'NotAllowedError') {
+      retry.hidden = false;
+      status.textContent = stationName + '已到站';
+    } else {
+      status.textContent = stationName + '語音暫時無法播放';
+    }
+    schedule();
+  },
+});
+
+function narrateHere() {
+  const i = distances.findIndex(d => Math.abs(d - position) < .001);
+  const id = route[i]?.stop;
+  const recording = recordings.find(station => station.island === id);
+  if (!voiceEnabled || !recording) return;
+  stationName = STATIONS.find(station => station.slug === id)!.label;
+  retry.hidden = true;
+  void player.play(recording.audio);
+}
+
+function stopVoice() {
+  retry.hidden = true;
+  player.stop();
+}
+
+voice.hidden = false;
+voice.addEventListener('click', () => {
+  voiceEnabled = !voiceEnabled;
+  voice.setAttribute('aria-pressed', String(voiceEnabled));
+  voice.textContent = voiceEnabled ? '到站語音：開' : '到站語音：關';
+  if (voiceEnabled) {
+    status.textContent = '到站時播放';
+    narrateHere();
+  } else stopVoice();
+});
+retry.addEventListener('click', narrateHere);
 
 function render(moving: boolean) {
   let right = distances.findIndex(distance => distance > position);
@@ -42,7 +95,7 @@ function schedule() {
   previous = 0;
   control.textContent = running ? '暫停散步' : '繼續散步';
   render(false);
-  if (running && onScreen && !document.hidden) frame = requestAnimationFrame(tick);
+  if (running && onScreen && !document.hidden && !player.isActive() && retry.hidden) frame = requestAnimationFrame(tick);
 }
 
 function tick(now: number) {
@@ -54,7 +107,7 @@ function tick(now: number) {
   } else {
     const limit = target ?? (direction > 0 ? end : 0);
     const next = position + direction * Math.min(speed * dt, Math.abs(limit - position));
-    const crossedStop = target === null ? distances.findIndex((distance, i) =>
+    const crossedStop = (target === null || voiceEnabled) ? distances.findIndex((distance, i) =>
       route[i].stop && (distance - position) * direction > 0 && (next - distance) * direction >= 0) : -1;
     position = crossedStop < 0 ? next : distances[crossedStop];
     if (Math.abs(position - limit) < .001) {
@@ -62,17 +115,23 @@ function tick(now: number) {
         target = null;
         running = false;
         schedule();
+        narrateHere();
         return;
       }
       direction *= -1;
       dwell = 1.1;
     } else if (crossedStop >= 0) dwell = 1.1;
     render(dwell <= 0);
+    if (crossedStop >= 0 && voiceEnabled) {
+      narrateHere();
+      return;
+    }
   }
   frame = requestAnimationFrame(tick);
 }
 
 function walkTo(destination: number) {
+  stopVoice();
   direction = destination < position ? -1 : 1;
   target = destination;
   dwell = 0;
@@ -113,9 +172,15 @@ control.hidden = false;
 control.addEventListener('click', () => {
   running = !running;
   target = null;
+  stopVoice();
   schedule();
 });
-new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; schedule(); }).observe(stage);
-document.addEventListener('visibilitychange', schedule);
+new IntersectionObserver(([entry]) => {
+  onScreen = entry.isIntersecting;
+  if (!onScreen) stopVoice();
+  schedule();
+}).observe(stage);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopVoice(); schedule(); });
+window.addEventListener('pagehide', stopVoice);
 reduced.addEventListener('change', () => { running = !reduced.matches; target = null; schedule(); });
 schedule();

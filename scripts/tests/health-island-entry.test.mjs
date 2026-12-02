@@ -15,8 +15,11 @@ test('explicit lite mode still avoids automatic 3D',()=>assert.equal(run({search
 test('low-memory devices keep lightweight fallback',()=>assert.equal(run({memory:2}),false));
 test('data-saving mode keeps lightweight fallback',()=>assert.equal(run({saveData:true}),false));
 test('explicit 3D entry overrides saved preference and lite heuristics',()=>assert.equal(run({search:'?3d',preference:'text',memory:2}),true));
-test('text homepage exposes a visible semantic link to force 3D',()=>{
+test('homepage opens the riverside scene without repeating the old map entry',()=>{
  const index=readFileSync(new URL('../../src/pages/index.astro',import.meta.url),'utf8');
- assert.match(index,/<nav class="island-home-entry" aria-label="健康島入口">/);
- assert.match(index,/<a href="\/\?3d">進入健康島 →<\/a>/);
+ assert.match(index,/<RiversideIsland\s*\/>/);
+ assert.doesNotMatch(index,/island-home-entry/);
+ const city=readFileSync(new URL('../../src/components/RiversideIsland.astro',import.meta.url),'utf8');
+ assert.match(city,/href=\{`\/category\/\$\{s.slug\}\/`\}/);
+ assert.doesNotMatch(city,/六站精選文章/);
 });

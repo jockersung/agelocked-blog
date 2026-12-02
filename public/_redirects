@@ -1,3 +1,6 @@
+/map / 301
+/map/ / 301
+
 # Consolidate only the article listing; keep /blog/... article URLs unchanged.
 /blog /knowledge/ 301
 /blog/ /knowledge/ 301

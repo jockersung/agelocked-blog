@@ -22,12 +22,12 @@ export function createGuideAudio(audio, {onState = () => {}, onError = () => {}}
     audio.load();
     state('idle');
   }
-  function failed(id) {
+  function failed(id, error) {
     if (id !== version || !active) return;
     active = false;
     audio.pause();
     state('error');
-    onError();
+    onError(error);
   }
   async function play(src) {
     stop();
@@ -38,8 +38,8 @@ export function createGuideAudio(audio, {onState = () => {}, onError = () => {}}
     try {
       await audio.play();
       if (id === version && active) state('playing');
-    } catch {
-      failed(id);
+    } catch (error) {
+      failed(id, error);
     }
   }
   audio.addEventListener('ended', () => {
@@ -47,7 +47,7 @@ export function createGuideAudio(audio, {onState = () => {}, onError = () => {}}
     stop();
   });
   audio.addEventListener('error', () => {
-    if (audio.error) failed(version);
+    if (audio.error) failed(version, audio.error);
   });
   return {play, stop, isActive: () => active};
 }
