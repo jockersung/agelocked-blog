@@ -23,3 +23,10 @@ test('homepage opens the riverside scene without repeating the old map entry',()
  assert.match(city,/href=\{`\/category\/\$\{s.slug\}\/`\}/);
  assert.doesNotMatch(city,/六站精選文章/);
 });
+test('production redirects leave all six active station archives accessible',()=>{
+ const rules=readFileSync(new URL('../../public/_redirects',import.meta.url),'utf8');
+ const paths=rules.split(/\r?\n/).map(line=>line.trim().split(/\s+/)[0].replace(/\/$/,''));
+ for(const station of ['body','face','sexual-health','hair','heart','checkup']){
+   assert.ok(!paths.includes('/category/'+station),station);
+ }
+});
