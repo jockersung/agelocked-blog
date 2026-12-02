@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import { ISLANDS } from '../data/island-map';
+import { getUrlSlug } from '../utils/categories';
+import street from '../assets/health-island-riverside.webp';
+import suit from '../assets/jason-suit-walk.webp';
+
+// Coordinates use the approved 1672 × 941 illustration, including its original header.
+const footprints: Record<string, string> = {
+  body: '72,226 360,182 361,133 481,133 481,170 713,161 791,270 725,355 550,376 242,465 18,454 18,352',
+  face: '901,316 987,268 1044,257 1044,174 1158,174 1158,230 1260,222 1288,255 1270,383 1210,416 987,402 905,389',
+  'sexual-health': '1350,291 1442,274 1442,187 1575,187 1575,264 1648,280 1644,421 1580,456 1381,426 1340,400',
+  hair: '345,529 421,509 421,431 577,431 577,481 659,486 654,621 568,682 344,664',
+  heart: '907,553 1034,514 1034,430 1155,430 1155,475 1240,463 1415,511 1407,550 1290,598 1050,629 1020,598 909,587',
+  checkup: '614,626 728,605 728,567 855,567 855,604 941,582 1031,611 1036,776 893,843 620,805',
+};
+const posts = await getCollection('blog');
+const stations = ISLANDS.map(island => {
+  const candidates = posts.filter(post => post.data.category === island.stationName &&
+    (island.id !== 'sexual-health' || !post.data.product));
+  const post = island.featured.map(slug => candidates.find(p => getUrlSlug(p).split('/').pop() === slug))
+    .find(Boolean) ?? candidates[0];
+  if (!post || !footprints[island.id]) throw new Error('健康島缺少站點或對應文章：' + island.id);
+  return { id: island.id, name: island.stationName, title: post.data.title, url: '/blog/' + getUrlSlug(post) + '/' };
+});
+---
+
+<section class="city" aria-labelledby="city-title">
+  <header class="city-header">
+    <h1 id="city-title">抗老研究室 <span>健康島</span></h1>
+    <nav aria-label="健康島導覽">
+      <a href="/?lite#home-report">文字版首頁</a>
+      <a class="assessment" href="/assessment/">1 分鐘身體評估</a>
+    </nav>
+  </header>
+  <div class="map-area" role="group" tabindex="0" aria-label="河岸街區。左右方向鍵帶島主走到相鄰站，Tab 鍵選文章。">
+    <img class="street" src={street.src} width={street.width} height={street.height} fetchpriority="high"
+      alt="河岸健康島街景。六棟地標都可點選，也可從地圖下方的清單閱讀文章。" />
+    <svg class="buildings" viewBox="0 72 1672 869" aria-label="六站文章入口">
+      {stations.map(s => (
+        <a href={s.url} data-station={s.id} aria-label={s.name + '：' + s.title}>
+          <title>{s.name} · {s.title}</title>
+          <polygon points={footprints[s.id]} />
+        </a>
+      ))}
+    </svg>
+    <div class="guide" aria-hidden="true" style={`--suit:url("${suit.src}")`}>
+      <span>島主 Jason</span><i></i>
+    </div>
+  </div>
+  <div class="guide-bar">
+    <p>點建築讀文章<span>，點街道讓 Jason 走過去。</span></p>
+    <button class="tour-toggle" type="button" hidden>暫停散步</button>
+  </div>
+  <div class="reading">
+    <div class="reading-head"><h2>六站精選文章</h2><a href="/knowledge/">全部文章 →</a></div>
+    <ul>
+      {stations.map(s => <li><a href={s.url}><b>{s.name}</b><span>{s.title}</span></a></li>)}
+    </ul>
+    <a class="audio-map" href="/map/">島主語音導覽與完整文章地圖 →</a>
+  </div>
+</section>
+
+<style>
+  :global(.text-home) .city { display: none; }
+  .city { color: #163c3a; background: #f8f8f1; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  .city-header, .guide-bar, .reading-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  .city-header { padding:.8rem clamp(.9rem, 3.4vw, 4rem); background:#fbfaf4; border-bottom:1px solid #c9d4ca; }
+  .city-header h1 { display:flex; align-items:center; gap:.7rem; margin:0; color:#124f50; font:750 clamp(1.25rem,2vw,2rem)/1.2 "Noto Serif TC",serif; }
+  .city-header h1 span { padding-left:.7rem; border-left:1px solid #a7b9b3; font:600 .68em/1.4 sans-serif; }
+  .city-header nav { display:flex; align-items:center; gap:1.3rem; }
+  .city a { color:inherit; }
+  .city-header nav a, .reading-head a, .audio-map { font-size:.95rem; font-weight:650; text-underline-offset:.25em; }
+  .city-header .assessment { display:inline-flex; align-items:center; min-height:44px; padding:0 1.1rem; background:#105756; border-radius:.5rem; color:white; text-decoration:none; }
+  .map-area { position:relative; width:100%; isolation:isolate; }
+  .map-area:focus-visible { outline:3px solid #007c78; outline-offset:-3px; }
+  .street { display:block; width:100%; height:auto; margin:0; }
+  .buildings { position:absolute; inset:0; width:100%; height:100%; }
+  .buildings a { cursor:pointer; }
+  .buildings polygon { fill:transparent; stroke:transparent; stroke-width:3px; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+  .buildings a:focus-visible polygon { stroke:#fff; fill:#0c645941; filter:drop-shadow(0 0 2px #083f44); }
+  @media(hover:hover) { .buildings a:hover polygon { stroke:#fff; fill:#0c645926; filter:drop-shadow(0 0 2px #083f44); } }
+  .guide { position:absolute; z-index:1; left:36.48%; top:36.71%; transform:translate(-50%,-100%); width:clamp(29px,3.5vw,75px); aspect-ratio:1; pointer-events:none; }
+  .guide:before { content:""; position:absolute; background:#27342866; border-radius:50%; width:42%; height:8%; bottom:1%; left:31%; }
+  .guide i { display:block; width:100%; height:100%; background:var(--suit) 0 0 / 400% 100% no-repeat; transform:scaleX(var(--facing,1)); }
+  .guide.walking i { animation:stride .68s steps(4,end) infinite; }
+  @keyframes stride { to { background-position:133.33333% 0; } }
+  .guide span { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); padding:2px 5px; border-radius:4px; background:#173d3a; color:white; white-space:nowrap; font:600 clamp(10px,.85vw,14px)/1.45 sans-serif; }
+  .guide-bar { padding:.5rem clamp(.9rem,3.4vw,4rem); background:#e8eee5; border-bottom:1px solid #c9d4ca; }
+  .guide-bar p { margin:0; font-size:.95rem; }
+  .tour-toggle { border:1px solid #7b9890; background:#f8faf4; border-radius:6px; color:#174e46; font-family:inherit; font-size:.95rem; font-weight:600; padding:.4rem .85rem; min-height:44px; cursor:pointer; white-space:nowrap; }
+  .city :is(button,a):focus-visible { outline:3px solid #007c78; outline-offset:3px; }
+  .reading { max-width:1200px; margin:auto; padding:clamp(1rem,3vw,2.5rem); }
+  .reading h2 { margin:0; font-size:clamp(1.15rem,2vw,1.55rem); }
+  .reading ul { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 1.4rem; margin:.75rem 0; padding:0; }
+  .reading li a { display:grid; gap:.25rem; padding:.8rem 0; border-top:1px solid #cbd8ce; text-decoration:none; line-height:1.45; }
+  .reading li b { color:#176259; font-size:.9rem; }
+  .reading li a:hover span { text-decoration:underline; }
+  @media(max-width:620px) {
+    .city-header { flex-wrap:wrap; gap:.35rem .7rem; }
+    .city-header nav { gap:.7rem; }
+    .city-header nav a { font-size:.85rem; }
+    .city-header .assessment { padding:0 .65rem; }
+    .guide-bar { gap:.4rem; }
+    .guide-bar p { font-size:.85rem; }
+    .reading ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1rem; }
+  }
+</style>
+<script>
+  import '../scripts/riverside-walk';
+</script>

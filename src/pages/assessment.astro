@@ -197,19 +197,20 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       .submit-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: #fff; margin-bottom: 0.8rem; }
       .submit-sub { font-size: 1.1rem; color: rgba(255,255,255,0.7); font-weight: 300; line-height: 1.8; margin-bottom: 1.8rem; }
       
-      .btn-submit {
-        display: block;
-        width: 100%;
-        background: var(--teal); color: #fff;
-        padding: 1.2rem 3rem; border-radius: 2px; border: none; cursor: pointer;
-        font-family: 'DM Mono', monospace; font-size: 1.1rem;
-        letter-spacing: 0.2em; 
-        text-transform: uppercase; transition: all 0.3s;
-        text-align: center;
+      .message-preview {
+        white-space: pre-wrap; overflow-wrap: anywhere; text-align: left;
+        padding: 1rem 1.25rem; margin: 0 0 1.2rem; border-radius: 4px;
+        background: var(--bg2); color: var(--ink); line-height: 1.75;
+        user-select: text;
       }
-      .btn-submit:hover { background: var(--teal-d); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(26,140,130,0.35); }
-      .btn-submit:disabled { background: var(--muted); cursor: not-allowed; opacity: 0.5; box-shadow: none; transform: none; }
-
+      .share-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.5rem; }
+      .share-links a, .share-links button {
+        display: inline-flex; align-items: center; min-height: 44px;
+        padding: .35rem 0; background: none; border: 0; cursor: pointer;
+        font: inherit; color: #a4e6de; text-decoration: underline; text-underline-offset: .2em;
+      }
+      .share-note { color: #c3cfd5; font-size: 1rem; line-height: 1.6; margin: 1rem 0 .25rem; }
+      .copy-status { color: #fff; margin: 0; }
       .next-step-box {
         margin-top: 1.8rem;
         padding: 1.4rem 1.6rem;
@@ -232,20 +233,12 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       }
       .next-step-btn:hover { background: #9a7848; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,147,90,0.3); }
 
-      .submit-steps { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
-      .submit-step { display: flex; align-items: center; gap: 0.8rem; width: 100%; justify-content: center; }
-      .step-num {
-        font-family: 'DM Mono', monospace;
-        font-size: 0.9rem; letter-spacing: 0.15em;
-        color: rgba(255,255,255,0.3); flex-shrink: 0;
-      }
-      .submit-arrow { font-size: 1.2rem; color: rgba(255,255,255,0.2); }
       .btn-line {
         display: flex;
         width: 100%;
         align-items: center; justify-content: center; gap: 0.6rem;
         padding: 1.1rem 2.2rem; border-radius: 2px;
-        background: #06C755; color: #ffffff; text-decoration: none;
+        background: #06C755; color: #092415; border: 0; cursor: pointer;
         font-family: 'DM Mono', monospace; font-size: 1.05rem; letter-spacing: 0.15em;
         text-transform: uppercase; transition: all 0.3s;
       }
@@ -312,7 +305,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
               <div class="check-list">
                 {p.items.map(([t, d]) => (
                   <label class="check-item">
-                    <input type="checkbox" name="alarm" value={t} data-private={p.private ? '1' : undefined} onchange="toggleActive(this)" />
+                    <input type="checkbox" name="alarm" value={t} data-shareable={p.private ? undefined : 'yes'} onchange="toggleActive(this)" />
                     <div class="check-content">
                       <div class="check-title">{t}</div>
                       <div class="check-desc">{d}</div>
@@ -334,42 +327,32 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
             <div class="part-insight-label">◆ 你亮燈最多的一站</div>
             <div id="partInsightText" class="part-insight-text"></div>
           </div>
+
+        </div>
+
+        <div class="submit-section">
+          <div class="submit-inner">
+            <h2 class="submit-title" id="previewTitle">給 Jason 的訊息預覽</h2>
+            <p class="submit-sub">性健康的勾選只留在這個頁面。你可以在 LINE 裡修改下方文字，按下傳送後 Jason 才會收到。</p>
+            <p class="message-preview" id="messagePreview" aria-labelledby="previewTitle"></p>
+            <button type="button" class="btn-line" id="lineBtn" disabled>開啟 LINE，確認後送出</button>
+            <p class="share-note">如果 LINE 對話框是空的，可以複製上面的文字貼上。</p>
+            <div class="share-links">
+              <button type="button" id="copyBtn" disabled>複製評估結果</button>
+              <a href="/sample/">看整理示例</a>
+            </div>
+            <p class="copy-status" id="copyStatus" role="status"></p>
+          </div>
+        </div>
+
           <div id="nextStepBox" class="next-step-box" style="display:none;">
             <p class="next-step-text">
               這份清單是第一步，它顯示的是你自己觀察到的變化。<br>
               下一步，把你手上的健檢報告、手錶紀錄放進來，我幫你做一份<strong>男性慢老起點整理</strong>：先記錄什麼、哪些問題帶給醫師。
             </p>
             <a href="/prescan/" class="next-step-btn">📊 下一步：填寫掃描前資料表</a>
-            <p class="next-step-text" style="margin-top:1rem"><a href="/sample/">先看一份起點整理示例 →</a></p>
           </div>
-        </div>
 
-        <div class="submit-section">
-          <div class="submit-inner">
-            <div class="submit-title">取得個人化方向</div>
-            <p class="submit-sub">
-              按第 2 步會直接開啟 LINE，結果已經填在對話框，按傳送就完成。<br>
-              如果對話框是空的，先按第 1 步複製，再貼上傳送。我會告訴你最值得先處理的是哪一站。
-            </p>
-            <div class="submit-steps">
-              <div class="submit-step">
-                <span class="step-num">1</span>
-                <button class="btn-submit" id="copyBtn" onclick="copyResult()" disabled>📋 複製評估結果</button>
-              </div>
-              <div class="submit-arrow">↓</div>
-              <div class="submit-step">
-                <span class="step-num">2</span>
-                <a id="lineBtn" href="https://line.me/R/ti/p/%40fer7932k" target="_blank" rel="noopener" class="btn-line">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
-                    <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-                  </svg>
-                  開啟 LINE 傳送結果
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-        
         <div style="font-size: 0.95rem; color: var(--muted); margin-top: 1.5rem; text-align: center; font-weight: 300;">
           免責聲明：本表單為自我評估工具，不具備醫療診斷之功效。若有明確疾病請就醫。
         </div>
@@ -427,18 +410,15 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
         const resultBox = document.getElementById('resultBox');
         const badge = document.getElementById('resultBadge');
         const text = document.getElementById('resultText');
-        const copyBtn = document.getElementById('copyBtn');
+        updateSharePreview();
         document.getElementById('scoreNum').textContent = score;
 
         if (score === 0) {
           resultBox.className = 'result-box hidden';
-          copyBtn.disabled = true;
           document.getElementById('nextStepBox').style.display = 'none';
           updatePartInsight(0);
-          updateLine();
           return;
         }
-        copyBtn.disabled = false;
         resultBox.className = 'result-box show';
         document.getElementById('nextStepBox').style.display = 'block';
         const lit = stationCounts().filter(x => x.n > 0).length;
@@ -457,57 +437,70 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
           text.innerHTML = '你勾的狀況不少，好幾站同時在亮燈。不用一次處理全部：先挑你最在意的一站，把資料整理清楚，報告上有紅字或身體有明顯不適的，先找醫師評估。';
         }
         updatePartInsight(score);
-        updateLine();
       }
 
-      // ── 要傳到 LINE 的文字（第一行維持原本格式；性健康的勾選不放進來） ──
-      function buildText() {
-        // 只算可以分享的勾選（不含性健康），訊息裡的項數才不會透露有沒勾的部分
-        const checked = [...document.querySelectorAll('input[name="alarm"]:checked')].filter(cb => !cb.dataset.private);
-        const score = checked.length;
-        let status = score <= 2 ? '🟢 目前亮燈不多' : score <= 6 ? '🟡 有幾站開始亮燈' : '🔴 多站同時亮燈';
-        const groups = {};
-        checked.forEach(cb => { if (cb.dataset.private) return; const n = cb.closest('.quiz-category').dataset.name; (groups[n] = groups[n] || []).push(cb.value); });
-        const lines = Object.entries(groups).map(([n, v]) => `${n}：${v.join('、')}`).join('\n') || '（沒有可分享的勾選）';
-        const pub = stationCounts().filter(x => x.n > 0 && x.st !== 'sexual-health').sort((a, b) => b.n / b.total - a.n / a.total || b.n - a.n)[0];
-        const topLine = pub ? `\n亮燈最多：${pub.name}` : '';
-        return `【抗老研究室 身體警報評估結果】\n\n我勾了 ${score} 項\n整體狀況：${status}${topLine}\n\n▌我目前觀察到的變化：\n${lines}\n\n請幫我看，我現在最該先處理哪一站。`;
-      }
-      function updateLine() {
-        const btn = document.getElementById('lineBtn');
-        if (!document.querySelectorAll('input[name="alarm"]:checked').length) { btn.href = 'https://line.me/R/ti/p/%40fer7932k'; btn.dataset.full = ''; return; }
-        // 預填訊息放在 data-full，點擊時才開啟；href 只留 LINE 帳號網址，避免分析工具記錄到訊息內容
-        btn.href = 'https://line.me/R/oaMessage/%40fer7932k/';
-        btn.dataset.full = 'https://line.me/R/oaMessage/%40fer7932k/?' + encodeURIComponent(buildText());
+      const preview = document.getElementById('messagePreview');
+      const copyStatus = document.getElementById('copyStatus');
+      const copyBtn = document.getElementById('copyBtn');
+      const lineBtn = document.getElementById('lineBtn');
+
+      function updateSharePreview() {
+        // 共用文字只讀取可分享題目。題數、排序和摘要都不使用本機的完整評分。
+        const groups = [];
+        for (const category of document.querySelectorAll('.quiz-category')) {
+          const inputs = [...category.querySelectorAll('input[name="alarm"][data-shareable="yes"]')];
+          const answers = inputs.filter(input => input.checked).map(input => input.value);
+          if (answers.length) groups.push({ name: category.dataset.name, answers, total: inputs.length });
+        }
+        const count = groups.reduce((sum, group) => sum + group.answers.length, 0);
+        let message = '【抗老研究室 身體警報評估結果】\n\nJason 你好，我想了解這份身體評估可以怎麼開始整理。';
+        if (count) {
+          const status = count <= 2 ? '🟢 目前亮燈不多' : count <= 6 ? '🟡 有幾站開始亮燈' : '🔴 多站同時亮燈';
+          const top = [...groups].sort((a, b) =>
+            b.answers.length / b.total - a.answers.length / a.total || b.answers.length - a.answers.length
+          )[0];
+          const lines = groups.map(group => group.name + '：' + group.answers.join('、')).join('\n');
+          message = `【抗老研究室 身體警報評估結果】\n\n我勾了 ${count} 項\n整體狀況：${status}\n亮燈最多：${top.name}\n\n▌我目前觀察到的變化：\n${lines}\n\n請幫我看，我現在最該先處理哪一站。`;
+        }
+        preview.textContent = message;
+        copyStatus.textContent = '';
+        copyBtn.disabled = false;
+        lineBtn.disabled = false;
       }
 
-      // GA4：記錄「傳到 LINE」與「複製結果」，只送勾選數量，不送勾了什麼
-      function trackSend(kind) {
-        const n = document.querySelectorAll('input[name="alarm"]:checked').length;
-        if (typeof gtag === 'function') gtag('event', kind, { form: 'assessment', checked_count: n, transport_type: 'beacon' });
+      function trackShare(eventName) {
+        if (typeof gtag === 'function') gtag('event', eventName, { form: 'assessment', transport_type: 'beacon' });
       }
-      document.getElementById('lineBtn')?.addEventListener('click', (e) => {
-        const btn = e.currentTarget;
-        trackSend('line_send');
-        if (btn.dataset.full) { e.preventDefault(); const w = window.open(btn.dataset.full, '_blank'); if (w) w.opener = null; else location.href = btn.dataset.full; }
+
+      lineBtn.addEventListener('click', () => {
+        trackShare('line_send');
+        const url = 'https://line.me/R/oaMessage/%40fer7932k/?' + encodeURIComponent(preview.textContent);
+        const chat = window.open(url, '_blank');
+        if (chat) chat.opener = null;
+        else window.location.assign(url);
       });
-      document.getElementById('copyBtn')?.addEventListener('click', () => trackSend('result_copy'));
 
-      function copyResult() {
-        const textToCopy = buildText();
-        navigator.clipboard.writeText(textToCopy).then(() => {
-          const btn = document.getElementById('copyBtn');
-          btn.textContent = '✓ 已複製！請開啟 LINE 貼上傳送';
-          btn.style.background = '#1a7a50';
-          setTimeout(() => { btn.textContent = '📋 複製評估結果'; btn.style.background = ''; }, 3500);
-        }).catch(() => {
-          const ta = document.createElement('textarea');
-          ta.value = textToCopy; ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select(); document.execCommand('copy');
-          document.body.removeChild(ta);
-          alert('已複製！請開啟 LINE 貼上傳送給我。');
-        });
-      }
+      copyBtn.addEventListener('click', async () => {
+        const message = preview.textContent;
+        try {
+          await navigator.clipboard.writeText(message);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(preview);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          if (!document.execCommand('copy')) {
+            copyStatus.textContent = '請手動複製上方的預覽文字，再貼到 LINE。';
+            return;
+          }
+        }
+        if (message === preview.textContent) copyStatus.textContent = '已複製，可以貼到 LINE。';
+        trackShare('result_copy');
+      });
+
+      window.addEventListener('pageshow', calculateScore);
+      calculateScore();
     </script>
   </body>
 </html>

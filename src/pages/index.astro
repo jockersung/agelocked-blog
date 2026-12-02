@@ -2,7 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import HealthIsland from '../components/HealthIsland.astro';
+import RiversideIsland from '../components/RiversideIsland.astro';
 import { Image } from 'astro:assets';
 import heroImg from '../assets/生活空間感.png';
 import profileImg from '../assets/profile.webp';
@@ -15,6 +15,11 @@ import FortyIntro from '../components/FortyIntro.astro';
 <html lang="zh-TW">
   <head>
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <script is:inline>
+      const homeOptions = new URLSearchParams(location.search);
+      if (homeOptions.has('audit')) location.replace('/map/' + location.search + location.hash);
+      if (homeOptions.has('lite') && !homeOptions.has('3d')) document.documentElement.classList.add('text-home');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -142,13 +147,13 @@ import FortyIntro from '../components/FortyIntro.astro';
     </style>
   </head>
   <body>
-    <!-- 健康島：每次進入首頁都預設顯示，可切換下方文字版 -->
-    <HealthIsland mode="home" />
+    <RiversideIsland />
+    <div id="home-report">
     <Header />
 
     <nav class="island-home-entry" aria-label="健康島入口">
       <span>🏝 用健康島地圖，探索身體訊號與文章</span>
-      <a href="/?3d">進入健康島 →</a>
+      <a href="/">進入健康島 →</a>
     </nav>
 
     <section class="hero">
@@ -362,5 +367,6 @@ import FortyIntro from '../components/FortyIntro.astro';
     </div>
 
     <Footer />
+    </div>
   </body>
 </html>

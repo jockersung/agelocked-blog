@@ -138,7 +138,7 @@ const organization = {
   <script is:inline>
     document.addEventListener('click', function(e) {
       const link = e.target.closest('a');
-      if (!link || !link.href) return;
+      if (!(link instanceof HTMLAnchorElement) || !link.href) return;
       const text = (link.innerText || link.textContent || '').trim();
       const page = window.location.pathname;
       if (typeof gtag === 'undefined') return;     // ← 加這一行就好
