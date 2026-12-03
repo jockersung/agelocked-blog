@@ -9,7 +9,7 @@ ctaType: soft
 ctaBridge: 想知道你現在的日常活動到底是「真保養」還是「白操勞」？先花 1 分鐘做身體警報評估，看看心血管這一站亮了幾盞燈。
 series: 40歲身體訊號實證
 series_order: 1
-heroImage: ./cutaway_ep01_work_steps.jpg
+heroImage: ./ep01-cover-editorial.webp
 ---
 
 晚上九點回到家，你打開手機看一下計步器：**10,420 步**。
@@ -24,7 +24,7 @@ heroImage: ./cutaway_ep01_work_steps.jpg
 
 同樣是流汗、同樣是走破一萬步，「為了工作被迫做的體力勞動」跟「下班後主動安排的休閒運動」，對心血管和大腦帶來的結果幾乎完全相反。
 
-![下班休閒運動與高負荷工作勞動的風險對比](./slide_02.png)
+![下班休閒運動與高負荷工作勞動的風險對比](./fig-01-activity-paradox.webp)
 
 工作中的走動通常有三個特點：
 
@@ -39,7 +39,7 @@ heroImage: ./cutaway_ep01_work_steps.jpg
 - **休閒時間的體力活動：** 與全因失智風險 **降低 24%** 有關。
 - **高負荷職業體力活動：** 不僅沒有同等的護腦保護力，甚至與風險 **上升 20%** 有關。
 
-![Lancet Public Health 420萬人研究摘要](./paper_lancet_findings.png)
+![Lancet Public Health 420萬人研究摘要](./fig-02-lancet-dementia.webp)
 
 *European Heart Journal* 追蹤哥本哈根 10.4 萬人長達 10 年的研究（Holtermann et al., 2021），以及 *British Journal of Sports Medicine* 19.3 萬人的分析（Coenen et al., 2018），也看到一致的結果：休閒運動保護心血管，高負荷工作勞動則讓重大心血管與死亡風險往反方向走。
 
@@ -56,7 +56,7 @@ heroImage: ./cutaway_ep01_work_steps.jpg
 
 不需要辦健身房會員，也不用換全套運動服。今晚下班去買晚餐或倒垃圾時，試著只改一件事：
 
-![下班買晚餐刻意快走 15 分鐘](./dinner_walk.jpg)
+![下班買晚餐刻意快走 15 分鐘](./fig-03-talk-test-walk.webp)
 
 1. **刻意走快 15 到 20 分鐘：** 強度抓「能正常講話、但沒辦法唱歌」的微喘感。
 2. **一週累積 3 到 5 次：** 把這 15 分鐘當成下班切換開關，讓血液重新順暢流進大腦與末梢。
