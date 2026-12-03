@@ -10,7 +10,7 @@ ctaType: soft
 ctaBridge: 常常分不清自己是腦累還是身體過勞？先花 1 分鐘做身體警報評估，看看身材和恢復指標亮了幾盞燈。
 series: 40歲身體訊號實證
 series_order: 3
-heroImage: ./ep03-cover-editorial.webp
+heroImage: ./ep03-cover-editorial-20261203.webp
 ---
 
 晚上八點剛下班，累到坐在沙發邊連運動鞋都懶得穿。
@@ -21,7 +21,7 @@ heroImage: ./ep03-cover-editorial.webp
 
 ## 「腦累」該去動、「身累」該去睡
 
-![腦累該去動 vs 身累該去睡對比](./fig-01-brain-vs-body-fatigue.webp)
+![腦累該去動 vs 身累該去睡對比](./fig-01-brain-vs-body-fatigue-20261203.webp)
 
 - **大腦疲勞（腦累）：** 開會、盯螢幕、寫簡報一整天。*Sports Medicine* 的系統回顧（Van Cutsem et al., 2017）指出，大腦疲勞會讓你「主觀覺得運動特別吃力」，但其實肌肉的最大肌力還沒掉。這時候去快走或輕練 15 到 30 分鐘，反而能清掉腦袋的當機感。
 - **身體耗竭（身累）：** 連續欠睡眠債、全身發沉、握力下降。這時候硬衝重訓，不但表現掉下來，還可能把恢復系統拖垮。
@@ -30,7 +30,7 @@ heroImage: ./ep03-cover-editorial.webp
 
 2025 年發表於 *Sleep & Breathing* 的系統回顧整理了 13 篇人體睡眠剝奪試驗（2025）：結果顯示，**睡眠不足後，複合大重量動作的肌力表現會明顯往下掉**。
 
-![Sleep & Breathing 缺睡影響肌力研究摘要](./fig-02-training-sleep-evidence.webp)
+![Sleep & Breathing 缺睡影響肌力研究摘要](./fig-02-training-sleep-evidence-20261203.webp)
 
 那很多人擔心：「晚上運動會不會害我失眠？」*Sports Medicine* 統合 23 篇研究（Stutz et al., 2019）給了清楚的答案：**只要不在睡前 1 小時內做極限高強度衝刺，傍晚或晚間運動不會破壞睡眠**，適度活動甚至能小幅提升深層睡眠比例。
 
@@ -39,7 +39,7 @@ heroImage: ./ep03-cover-editorial.webp
 
 ## 免戴手錶，30 秒做完這 3 個自檢
 
-![下班沙發疲勞自檢情境](./fig-03-three-checks-tonight.webp)
+![下班沙發疲勞自檢情境](./fig-03-three-checks-tonight-20261203.webp)
 
 換衣服出門前，先問自己這三件事：
 
