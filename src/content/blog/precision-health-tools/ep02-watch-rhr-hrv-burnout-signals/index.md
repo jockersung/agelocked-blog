@@ -9,7 +9,7 @@ ctaType: soft
 ctaBridge: 手錶已經連續亮黃紅燈？先花 1 分鐘做身體警報評估，看看心血管和恢復指標亮了幾盞燈。
 series: 40歲身體訊號實證
 series_order: 2
-heroImage: ./cutaway_ep02_watch_morning.jpg
+heroImage: ./ep02-cover-editorial.webp
 ---
 
 早上鬧鐘響起，你抬起手腕看了一眼智慧手錶：上面寫著「睡眠 7 小時 12 分」。
@@ -22,7 +22,7 @@ heroImage: ./cutaway_ep02_watch_morning.jpg
 
 忘掉艱深的醫學名詞，把身體想成一台開了 40 年的車，手錶測的這兩個數字就是儀表板：
 
-![安靜心率引擎怠速與 HRV 煞車皮彈性對比](./slide_02.png)
+![安靜心率引擎怠速與 HRV 煞車皮彈性對比](./fig-01-watch-two-redlights.webp)
 
 - **安靜心率（RHR）＝ 引擎怠速：** 清晨剛醒、還沒下床前的心跳。如果熄火休息了一整晚，早上轉速還是偏高（比你平常基準高 5 下以上），代表身體昨晚沒降溫，還在加班修復。
 - **心率變異度（HRV）＝ 煞車皮彈性：** 測的不是心跳快慢，而是心跳間隔微調的彈性（Shaffer & Ginsberg, 2017）。彈性越高，代表「踩煞車、切回休息模式」的能力越強；數字持續往下掉，代表壓力把煞車磨薄了。
@@ -36,17 +36,16 @@ heroImage: ./cutaway_ep02_watch_morning.jpg
 - 安靜心率每多出 10 下／分，全因死亡風險上升 **9%**，心血管風險上升 **8%**。
 - 安靜心率長期落在 80 bpm 以上的人，心血管負荷明顯偏高。
 
-![CMAJ 124萬人安靜心率研究摘要](./paper_cmaj_rhr_2016.png)
+![CMAJ 124萬人安靜心率研究摘要](./fig-02-rhr-hrv-evidence.webp)
 
 而在 HRV 方面，*Neuroscience & Biobehavioral Reviews*（2022 年統合 38,008 人，Jarczok et al., 2022）與 *Industrial Health* 職場壓力回顧（Järvelin-Pasanen et al., 2018）也證實：**低 HRV 與長期職場高壓、過勞狀態高度相關**，也是身體發出的早期健康警訊。
 
-![Neuroscience & Biobehavioral Reviews 3.8萬人 HRV 研究摘要](./paper_nbr_hrv_2022.png)
 
 ## 4 個手錶過勞紅燈自我檢測
 
 明天早上滑開手機的健康 App 時，看看自己有沒有出現這幾種現象：
 
-![用手機健康 App 檢查靜止心率與 HRV 趨勢](./phone_hrv.jpg)
+![用手機健康 App 檢查靜止心率與 HRV 趨勢](./fig-03-evening-brake.webp)
 
 1. **連續 3 天以上**，晨間安靜心率比平常基準高 5 bpm 以上。
 2. **HRV 連掉好幾天**，落到自己過去兩週平均線的下方區間。
