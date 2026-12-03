@@ -1,4 +1,5 @@
 ---
+slug: ep01-walking-paradox-brain-aging
 title: 每天走一萬步反而傷腦？40 歲後別把「上班操勞」當運動
 description: 每天上班跑現場、走破一萬步，為什麼體力還是往下掉？Lancet Public Health 統合 420 萬人研究揭開「身體活動悖論」：下班休閒運動降 24% 失智風險，高負荷工作勞動反而上升。
 pubDate: '2026-12-03'

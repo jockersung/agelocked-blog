@@ -798,5 +798,29 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-11-23"
+  },
+  "ep01-walking-paradox-brain-aging": {
+    "seconds": 311,
+    "hash": "cd8a57796a47d43b",
+    "file": "/audio/ep01-walking-paradox-brain-aging.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-03"
+  },
+  "ep02-watch-rhr-hrv-burnout-signals": {
+    "seconds": 309,
+    "hash": "db61d8efa5a7f1f3",
+    "file": "/audio/ep02-watch-rhr-hrv-burnout-signals.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-03"
+  },
+  "ep03-tired-after-work-train-or-sleep": {
+    "seconds": 269,
+    "hash": "b2c973e4ed4d6e02",
+    "file": "/audio/ep03-tired-after-work-train-or-sleep.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-03"
   }
 }

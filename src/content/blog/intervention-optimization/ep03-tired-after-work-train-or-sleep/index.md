@@ -1,4 +1,5 @@
 ---
+slug: ep03-tired-after-work-train-or-sleep
 title: 下班累到爆還要硬練嗎？三招測出今晚該重訓還是直接睡覺
 description: 晚上八點下班坐在沙發上天人交戰：到底該硬練還是直接睡？不用戴智慧手錶，用 Sports Medicine、Lancet PURE 與 2025 Sleep & Breathing 實證，30 秒分清「腦累」與「身累」。
 pubDate: '2026-12-03'

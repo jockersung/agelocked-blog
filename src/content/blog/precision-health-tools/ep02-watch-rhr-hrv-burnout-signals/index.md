@@ -1,4 +1,5 @@
 ---
+slug: ep02-watch-rhr-hrv-burnout-signals
 title: 手錶這 2 個數字連掉 3 天別再撐！40 歲男人的過勞紅燈怎麼看？
 description: Apple Watch 或 Garmin 不只是計步器。早上睜眼 3 秒看懂安靜心率（引擎怠速）與 HRV（煞車皮彈性），搭配 CMAJ 124 萬人與 3.8 萬人實證，提早抓出過勞紅燈。
 pubDate: '2026-12-03'
