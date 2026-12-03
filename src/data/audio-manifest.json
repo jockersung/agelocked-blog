@@ -822,5 +822,13 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-03"
+  },
+  "nejm-168-fasting-vs-calorie-restriction-men-40": {
+    "seconds": 461,
+    "hash": "4397e5665da21bb0",
+    "file": "/audio/nejm-168-fasting-vs-calorie-restriction-men-40.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-03"
   }
 }
