@@ -778,7 +778,7 @@ const description = '資料越完整，當場討論越有方向。有的填、�
                   </svg>
                   開啟 LINE 傳送資料
                 </a>
-                <div class="btn-line-hint">請先填寫姓名，並至少勾選一項在意的變化</div>
+                <div class="btn-line-hint">請先填寫姓名，並至少勾選一項可分享的變化</div>
               </div>
             </div>
             <div class="submit-note">
@@ -813,33 +813,35 @@ const description = '資料越完整，當場討論越有方向。有的填、�
       document.addEventListener('input', updateProgress);
       document.addEventListener('change', updateProgress);
 
-      // ── LINE BUTTON GATE：姓名已填 + 至少一個訊號勾選 ──
-      function checkLineReady() {
-        const name = document.getElementById('name').value.trim();
-        const hasSignal = document.querySelectorAll('input[name="change"]:checked').length > 0;
-        updateMissing();
-        const text = buildText();
-        const url = 'https://line.me/R/oaMessage/%40fer7932k/?' + encodeURIComponent(text);
-        // 訊息太長時 LINE 可能帶不進去，改成只開啟對話，請讀者貼上剛才複製的內容
-        // 預填訊息放在 data-full，點擊時才開啟；href 只留 LINE 帳號網址，避免分析工具記錄到訊息內容
-        const lb = document.getElementById('lineBtn');
-        lb.href = url.length < 7000 ? 'https://line.me/R/oaMessage/%40fer7932k/' : 'https://line.me/R/ti/p/%40fer7932k';
-        lb.dataset.full = url.length < 7000 ? url : '';
-        const btn = document.getElementById('lineBtn');
-        if (name && hasSignal) {
-          btn.classList.remove('disabled');
-        } else {
-          btn.classList.add('disabled');
-        }
+      function checkedChanges({ includePrivate = false } = {}) {
+        return [...document.querySelectorAll('input[name="change"]:checked')]
+          .filter(el => includePrivate || !el.dataset.private);
       }
 
-      // GA4：記錄「傳到 LINE」，只送勾選數量，不送內容
+      // ── LINE BUTTON GATE：姓名已填 + 至少一項可分享的變化 ──
+      function checkLineReady() {
+        const name = document.getElementById('name').value.trim();
+        const hasSignal = checkedChanges().length > 0;
+        updateMissing();
+        document.getElementById('lineBtn').classList.toggle('disabled', !name || !hasSignal);
+      }
+
+      // 分析事件只計入可分享的選項。預填訊息只在使用者點擊時產生，不寫入連結屬性。
       document.getElementById('lineBtn')?.addEventListener('click', (e) => {
         const btn = document.getElementById('lineBtn');
-        if (btn.classList.contains('disabled')) return;
-        const n = document.querySelectorAll('input[name="change"]:checked').length;
+        if (btn.classList.contains('disabled')) {
+          e.preventDefault();
+          return;
+        }
+        const n = checkedChanges().length;
         if (typeof gtag === 'function') gtag('event', 'line_send', { form: 'prescan', checked_count: n, transport_type: 'beacon' });
-        if (btn.dataset.full) { e.preventDefault(); const w = window.open(btn.dataset.full, '_blank'); if (w) w.opener = null; else location.href = btn.dataset.full; }
+        const url = 'https://line.me/R/oaMessage/%40fer7932k/?' + encodeURIComponent(buildText());
+        if (url.length < 7000) {
+          e.preventDefault();
+          const w = window.open(url, '_blank');
+          if (w) w.opener = null;
+          else location.href = url;
+        }
       });
 
       // ── BMI 自動計算 ──
@@ -920,18 +922,18 @@ const description = '資料越完整，當場討論越有方向。有的填、�
       }
 
       // ── 還缺的資料：依勾選的站列出沒勾的資料 ──
-      function missingItems() {
-        const sts = new Set([...document.querySelectorAll('input[name="change"]:checked')].map(el => el.dataset.st));
+      function missingItems({ includePrivate = false } = {}) {
+        const sts = new Set(checkedChanges({ includePrivate }).map(el => el.dataset.st));
+        if (sts.size === 0) return [];
         return [...document.querySelectorAll('input[name="have"]')]
-          .filter(el => !el.checked && (sts.size === 0 || el.dataset.st.split(' ').some(s => sts.has(s))))
+          .filter(el => !el.checked && el.dataset.st.split(' ').some(s => sts.has(s)))
           .map(el => el.value);
       }
       function updateMissing() {
         const box = document.getElementById('missingBox');
-        const anyChange = document.querySelectorAll('input[name="change"]:checked').length > 0;
-        const list = missingItems();
+        const list = missingItems({ includePrivate: true });
         document.getElementById('missingList').innerHTML = list.map(t => '<li>' + t + '</li>').join('');
-        box.classList.toggle('show', anyChange && list.length > 0);
+        box.classList.toggle('show', list.length > 0);
       }
 
       // ── 組成要傳到 LINE 的訊息（性健康的勾選不放進來） ──
@@ -974,8 +976,7 @@ const description = '資料越完整，當場討論越有方向。有的填、�
 
         // 在意的變化（依站分組，不含性健康）
         const groups = {};
-        document.querySelectorAll('input[name="change"]:checked').forEach(el => {
-          if (el.dataset.private) return;
+        checkedChanges().forEach(el => {
           const g = el.closest('.cg').querySelector('.cg-h').firstChild.textContent.trim();
           (groups[g] = groups[g] || []).push(el.value);
         });
