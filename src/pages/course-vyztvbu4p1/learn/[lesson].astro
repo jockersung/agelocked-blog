@@ -1,6 +1,6 @@
 ---
-import CourseLayout from '../../layouts/CourseLayout.astro';
-import { LESSONS, THEMES, UNLOCK, lessonUrl, COURSE_BASE, type Lesson } from '../../data/course';
+import CourseLayout from '../../../layouts/CourseLayout.astro';
+import { LESSONS, THEMES, UNLOCK, lessonUrl, COURSE_BASE, STREAM_HOST, type Lesson } from '../../../data/course';
 
 export function getStaticPaths() {
   return LESSONS.map((l) => ({ params: { lesson: String(l.n) }, props: { lesson: l } }));
@@ -61,7 +61,9 @@ const eyebrow = theme.n <= 6 ? `主題${'一二三四五六'[theme.n - 1]}｜${t
           <div class="video">
             <div class="tag">{v.label}（{v.code}）</div>
             <div class="frame">
-              {v.yt
+              {v.stream && STREAM_HOST
+                ? <iframe src={`https://${STREAM_HOST}/${v.stream}/iframe`} title={`${v.label} ${v.code}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                : v.yt
                 ? <iframe src={`https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&modestbranding=1&playsinline=1`} title={`${v.label} ${v.code}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 : <div class="ph">影片準備中<br />（{v.code}）</div>}
             </div>

@@ -1,91 +1,30 @@
 ---
+// 課程封面：沒有登入的人只看得到這一頁。課程本體在 /learn/，由 Cloudflare Access 擋。
 import CourseLayout from '../../layouts/CourseLayout.astro';
-import { LESSONS, THEMES, lessonUrl } from '../../data/course';
-const themes = THEMES.map((t) => {
-  const lessons = LESSONS.filter((l) => l.theme === t.n);
-  return { ...t, lessons: lessons.map((l) => l.n), first: lessons[0].n, minutes: lessons.length * 6,
-    label: t.n <= 6 ? '主題' + '一二三四五六'[t.n - 1] + '・' + t.ep : '主題六之後開放' };
-});
+import { LESSONS, THEMES, COURSE_BASE } from '../../data/course';
 ---
-<CourseLayout title="課程首頁">
+<CourseLayout title="課程封面">
   <style>
-    .hero h1 { font-size: 1.7rem; margin: .3rem 0 .6rem; }
-    .hero p { margin: 0 0 1.2rem; }
-    .stats { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .95rem; margin: .8rem 0; }
-    .stats b { color: var(--ink); font-size: 1.2rem; }
-    .where { font-size: .95rem; margin-top: 1rem; padding: .8rem 1rem; background: var(--teal-pale); border-radius: 10px; }
-    .where strong { color: var(--ink); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
-    .theme { display: block; text-decoration: none; color: inherit; margin: 0; transition: border-color .2s; }
-    .theme:hover { border-color: var(--teal); }
-    .theme h3 { margin: .2rem 0 .5rem; font-size: 1.15rem; }
-    .meta { font-size: .85rem; color: var(--muted); margin-bottom: .7rem; }
-    .theme .state { font-size: .85rem; margin-top: .5rem; }
-    .theme.locked { opacity: .55; }
-    .theme.complete { border-color: var(--teal); }
+    .cover { text-align: center; padding: 2.5rem 1.5rem; }
+    .cover h1 { font-size: 1.9rem; margin: .4rem 0 .8rem; }
+    .cover p { margin: 0 auto 1.4rem; max-width: 30em; }
+    .themes { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+    .themes li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding: .5rem 0; }
+    .themes span { color: var(--muted); font-size: .9rem; }
+    .note { font-size: .9rem; color: var(--muted); margin-top: 1rem; }
   </style>
-
-  <section class="c-card hero">
-    <div class="c-eyebrow">內訓課程</div>
+  <section class="c-card cover">
+    <div class="c-eyebrow">Yi-Kun｜AI 商業流程筆記・內訓課程</div>
     <h1>從陌生人到成交</h1>
     <p>6 個主題、20 課，每課 5–6 分鐘影片加一個練習。做完練習打勾，就能進下一課。</p>
-    <div class="stats">
-      <span>主題 <b id="s-themes">0</b> / 6 完成</span>
-      <span>課程 <b id="s-lessons">0</b> / {LESSONS.length} 完成</span>
-    </div>
-    <div class="c-bar"><span id="s-bar"></span></div>
-    <p style="margin-top:1.2rem"><a class="c-btn" id="continue" href={lessonUrl(1)}>開始上課</a></p>
-    <div class="where" id="where" hidden></div>
+    <a class="c-btn" href={`${COURSE_BASE}/`}>用 email 登入上課</a>
+    <p class="note">請用你留給 Yi-Kun 的 email 登入，信箱會收到一組驗證碼。<br />沒有收到開通的話，請私訊 Yi-Kun。</p>
   </section>
-
-  <div class="grid">
-    {themes.map((t) => (
-      <a class="c-card theme" href={lessonUrl(t.first)} data-lessons={t.lessons.join(',')} data-theme={t.n}>
-        <div class="c-eyebrow">{t.label}</div>
-        <h3>{t.name}</h3>
-        <div class="meta">{t.lessons.length} 課・約 {t.minutes} 分鐘＋練習</div>
-        <div class="c-bar"><span></span></div>
-        <div class="state"></div>
-      </a>
-    ))}
-  </div>
-
-  <script is:inline slot="scripts">
-    (function () {
-      var Y = window.YKC, p = Y.load(), C = Y.C;
-      var total = C.lessons.length, doneCount = p.done.length;
-      var themesDone = 0;
-      document.querySelectorAll('.theme').forEach(function (card) {
-        var ns = card.dataset.lessons.split(',').map(Number);
-        var d = ns.filter(function (n) { return Y.isDone(p, n); }).length;
-        var th = Number(card.dataset.theme);
-        if (d === ns.length && th <= 6) themesDone++;
-        card.querySelector('.c-bar span').style.width = (d / ns.length * 100) + '%';
-        var target = ns.find(function (n) { return !Y.isDone(p, n) && Y.unlocked(p, n); });
-        var open = ns.some(function (n) { return Y.unlocked(p, n); });
-        var state = card.querySelector('.state');
-        if (d === ns.length) { card.classList.add('complete'); state.textContent = '✓ 已完成 ' + d + ' / ' + ns.length + ' 課'; }
-        else if (!open) { card.classList.add('locked'); state.textContent = th === 7 ? '🔒 完成第 3 課和第 14 課後開放' : '🔒 完成前面的主題後開放'; }
-        else state.textContent = '已完成 ' + d + ' / ' + ns.length + ' 課';
-        if (target) card.href = C.base + '/' + target + '/';
-        if (!open) card.removeAttribute('href');
-      });
-      document.getElementById('s-themes').textContent = themesDone;
-      document.getElementById('s-lessons').textContent = doneCount;
-      document.getElementById('s-bar').style.width = (doneCount / total * 100) + '%';
-      var btn = document.getElementById('continue');
-      var nx = Y.nextLesson(p);
-      if (doneCount === 0) return;
-      if (!nx) { btn.textContent = '全部完成，回顧第 1 課'; return; }
-      btn.textContent = '繼續上課：第 ' + nx.n + ' 課';
-      btn.href = C.base + '/' + nx.n + '/';
-      var w = document.getElementById('where');
-      w.hidden = false;
-      w.innerHTML = '';
-      var a = document.createElement('div'); a.innerHTML = '你停在 <strong></strong>';
-      a.querySelector('strong').textContent = '第 ' + nx.n + ' 課｜' + nx.title;
-      var b = document.createElement('div'); b.textContent = '這課的練習：' + nx.practice;
-      w.appendChild(a); w.appendChild(b);
-    })();
-  </script>
+  <section class="c-card">
+    <ul class="themes">
+      {THEMES.map((t) => (
+        <li>{t.n <= 6 ? t.ep + '｜' + t.name : t.name}<span>{LESSONS.filter((l) => l.theme === t.n).length} 課</span></li>
+      ))}
+    </ul>
+  </section>
 </CourseLayout>

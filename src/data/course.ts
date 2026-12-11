@@ -1,13 +1,20 @@
 // 內訓課程資料（不公開頁面：/course-vyztvbu4p1/）
-// 影片放 YouTube「不公開」，把影片 ID 填進 yt 欄位；留空會顯示「影片準備中」。
+// 影片放 Cloudflare Stream（填 stream）或 YouTube 不公開（填 yt）；都留空會顯示「影片準備中」。
 // checklist 留空會顯示「文字版檢核表整理中」。
 
-export const COURSE_BASE = '/course-vyztvbu4p1';
+// 封面（公開但不被搜尋）：/course-vyztvbu4p1/
+// 課程本體（Cloudflare Access 只放行名單內 email）：/course-vyztvbu4p1/learn/
+export const COVER_URL = '/course-vyztvbu4p1/';
+export const COURSE_BASE = '/course-vyztvbu4p1/learn';
+
+// Cloudflare Stream 播放網域（Stream 後台的 customer-xxxx.cloudflarestream.com），填好後影片用 stream 欄位的影片 ID
+export const STREAM_HOST = '';
 
 export interface CourseVideo {
   label: string; // 主片／答案片
   code: string; // 影片編號，例如 00、32、N1
-  yt?: string; // YouTube 影片 ID（不公開影片）
+  stream?: string; // Cloudflare Stream 影片 ID（建議：不能下載、只能在本站播）
+  yt?: string; // 或 YouTube 不公開影片 ID
 }
 
 export interface ChecklistItem {

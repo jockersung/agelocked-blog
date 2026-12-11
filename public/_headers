@@ -1,4 +1,7 @@
 # 內訓課程不公開：告訴搜尋引擎不要收錄（與頁面 noindex meta 雙重保險）
+/course-vyztvbu4p1/
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+  Referrer-Policy: strict-origin
 /course-vyztvbu4p1/*
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
   Referrer-Policy: strict-origin
