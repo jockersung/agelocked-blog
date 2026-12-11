@@ -367,7 +367,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       const ST = {
         'body': { text: '你的訊號集中在<strong>身材</strong>：腰圍、體力和飲食。先每週同一天量一次腰圍，再把健檢報告上的血脂、血糖找出來，這兩樣是身材變化最常一起看的數字。', cat: 'body' },
         'face': { text: '你的訊號集中在<strong>臉蛋</strong>：斑點和氣色。日曬和睡眠是最常見的兩個因素，出門前擦防曬，並在固定光線下拍一張不開美肌的照片當起點。如果有一塊斑短時間變大、顏色不均、會癢或流血，盡快看皮膚科。', cat: 'face' },
-        'sexual-health': { text: '你的訊號集中在<strong>性健康</strong>。先分清楚是太累、沒有慾望，還是勃起本身有變化；這類變化有時和血管、血糖、睡眠有關。反覆困擾，帶著紀錄找泌尿科醫師最直接。', cat: 'sexual-health' },
+        'sexual-health': { text: '你的訊號集中在<strong>性健康</strong>。先分清楚是太累、沒有慾望，還是勃起本身有變化；這類變化有時和血管、血糖、睡眠有關。反覆困擾，帶著紀錄找泌尿科醫師最直接。', cat: null },
         'hair': { text: '你的訊號集中在<strong>禿頭、白髮</strong>。先在固定位置、同一盞燈下拍頭頂和髮際線，也想想家人的掉髮狀況。頭髮變化慢，3 個月比一次才準；想了解處理方式，看皮膚科。', cat: 'hair' },
         'heart': { text: '你的訊號集中在<strong>心血管</strong>。先用「722」量法量一週居家血壓（連續 7 天、早晚各一次、每次兩遍），帶著報告和家族史找家醫科或心臟內科。<br><strong>如果有胸痛、胸悶、呼吸困難，或突然單側無力、說話不清楚，請立即就醫。</strong>', cat: 'heart' },
         'checkup': { text: '你的訊號集中在<strong>睡眠與恢復</strong>。睡不飽、下午沒電、恢復變慢，常常是壓力、睡眠和代謝一起造成的。先固定上床時間一週，手錶有睡眠或 HRV 紀錄的話，把近一個月的趨勢截圖留著。', cat: 'checkup' },
@@ -393,7 +393,12 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
         if (score === 0) { insightBox.style.display = 'none'; bars.innerHTML = ''; return; }
         bars.innerHTML = stationCounts().map(x => `<span class="${x.n ? 'on' : ''}">${x.name}<b>${x.n}</b></span>`).join('');
         const top = topStation();
-        insightText.innerHTML = ST[top.st].text + `<br><a href="/knowledge/?cat=${ST[top.st].cat}">看「${top.name}」這一站的文章 →</a>`;
+        const { text, cat } = ST[top.st];
+        // 私密站的結果只留在本頁，閱讀連結不帶入分類。
+        const readingLink = cat
+          ? `<a href="/knowledge/?cat=${cat}">看「${top.name}」這一站的文章 →</a>`
+          : '<a href="/knowledge/">到知識庫看看 →</a>';
+        insightText.innerHTML = text + '<br>' + readingLink;
         insightBox.style.display = 'block';
       }
 
