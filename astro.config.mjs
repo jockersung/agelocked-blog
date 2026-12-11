@@ -20,6 +20,8 @@ export default defineConfig({
 	integrations: [
 		mdx(),
 		sitemap({
+			// 內訓課程不公開：不放進 sitemap
+			filter: (page) => !page.includes('/course-vyztvbu4p1'),
 			serialize(item) {
 				item.lastmod = new Date().toISOString();
 				return item;

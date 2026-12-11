@@ -1,0 +1,86 @@
+---
+// 內訓課程版型：不被搜尋引擎收錄（noindex），不放 canonical、OG、sitemap、GA。
+import { COURSE_BASE, LESSONS, UNLOCK } from '../data/course';
+interface Props { title: string }
+const { title } = Astro.props;
+const courseData = JSON.stringify({
+  base: COURSE_BASE,
+  unlock: UNLOCK,
+  lessons: LESSONS.map((l) => ({ n: l.n, theme: l.theme, title: l.title, practice: l.practice })),
+});
+---
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow" />
+    <meta name="referrer" content="strict-origin" />
+    <link rel="icon" href="/favicon.ico?v=sprout" />
+    <title>{`${title}｜Yi-Kun 內訓課程`}</title>
+    <style is:global>
+      :root {
+        --teal: #1a8c82; --teal-dark: #116b63; --teal-pale: rgba(26,140,130,0.08);
+        --gold: #b8935a; --ink: #111820; --body: #3a4a58; --muted: #7a8fa0;
+        --border: rgba(30,70,100,0.12); --bg: #f8f9fb;
+      }
+      * { box-sizing: border-box; }
+      body.course { margin: 0; background: var(--bg); color: var(--body);
+        font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif; line-height: 1.75; }
+      .c-wrap { max-width: 760px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+      .c-top { display: flex; justify-content: space-between; align-items: center; font-size: .9rem; color: var(--muted); margin-bottom: 1.5rem; }
+      .c-top a { color: var(--teal-dark); text-decoration: none; }
+      .c-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.4rem; margin: 1rem 0; }
+      .c-btn { display: inline-block; background: var(--teal); color: #fff; border: 0; border-radius: 999px;
+        padding: .75rem 1.6rem; font-size: 1rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+      .c-btn:hover { background: var(--teal-dark); }
+      .c-btn[aria-disabled="true"] { background: #c5ced6; pointer-events: none; }
+      h1, h2, h3 { color: var(--ink); line-height: 1.4; }
+      .c-eyebrow { color: var(--gold); font-size: .85rem; letter-spacing: .05em; font-weight: 600; }
+      .c-bar { height: 8px; background: #e6ebef; border-radius: 99px; overflow: hidden; }
+      .c-bar > span { display: block; height: 100%; background: var(--teal); width: 0; transition: width .3s; }
+      @media print {
+        .no-print { display: none !important; }
+        body.course { background: #fff; }
+        .c-card { border: 0; padding: 0; }
+      }
+    </style>
+  </head>
+  <body class="course">
+    <div class="c-wrap">
+      <div class="c-top no-print">
+        <a href={`${COURSE_BASE}/`}>Yi-Kun｜AI 商業流程筆記・內訓課程</a>
+        <span id="c-count"></span>
+      </div>
+      <slot />
+    </div>
+    <script is:inline define:vars={{ courseData }}>
+      // 進度只存在學員自己的瀏覽器（localStorage），不需要帳號。
+      (function () {
+        var C = JSON.parse(courseData);
+        var KEY = 'ykc-progress-v1';
+        function load() {
+          try { var p = JSON.parse(localStorage.getItem(KEY) || '{}'); return { done: p.done || [], last: p.last || 1, notes: p.notes || {} }; }
+          catch (e) { return { done: [], last: 1, notes: {} }; }
+        }
+        function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+        function isDone(p, n) { return p.done.indexOf(n) !== -1; }
+        function unlocked(p, n) { return (C.unlock[n] || []).every(function (m) { return isDone(p, m); }); }
+        // 下一堂要上的課：照順序找第一個已解鎖但還沒完成的課
+        function nextLesson(p) {
+          for (var i = 0; i < C.lessons.length; i++) {
+            var n = C.lessons[i].n;
+            if (!isDone(p, n) && unlocked(p, n)) return C.lessons[i];
+          }
+          return null;
+        }
+        window.YKC = { C: C, load: load, save: save, isDone: isDone, unlocked: unlocked, nextLesson: nextLesson };
+        var p = load();
+        var el = document.getElementById('c-count');
+        if (el) el.textContent = '已完成 ' + p.done.length + ' / ' + C.lessons.length + ' 課';
+      })();
+    </script>
+    <slot name="scripts" />
+  </body>
+</html>

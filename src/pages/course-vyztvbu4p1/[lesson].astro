@@ -1,0 +1,142 @@
+---
+import CourseLayout from '../../layouts/CourseLayout.astro';
+import { LESSONS, THEMES, UNLOCK, lessonUrl, COURSE_BASE, type Lesson } from '../../data/course';
+
+export function getStaticPaths() {
+  return LESSONS.map((l) => ({ params: { lesson: String(l.n) }, props: { lesson: l } }));
+}
+const { lesson } = Astro.props as { lesson: Lesson };
+const theme = THEMES.find((t) => t.n === lesson.theme)!;
+const next = LESSONS.find((l) => l.n === lesson.n + 1);
+const needs = UNLOCK[lesson.n];
+const eyebrow = theme.n <= 6 ? `主題${'一二三四五六'[theme.n - 1]}｜${theme.ep} ${theme.name}・第 ${lesson.n} 課` : `實作課・第 ${lesson.n} 課`;
+---
+<CourseLayout title={`第 ${lesson.n} 課｜${lesson.title}`}>
+  <style>
+    h1 { font-size: 1.55rem; margin: .3rem 0 .4rem; }
+    .goal { margin: 0; font-size: 1.05rem; }
+    h2 { font-size: 1.15rem; margin: 0 0 .8rem; display: flex; align-items: center; gap: .5rem; }
+    h2 .num { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+      background: var(--teal-pale); color: var(--teal-dark); font-size: .9rem; }
+    .videos { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .video { flex: 1 1 220px; max-width: 320px; }
+    .video .tag { font-size: .85rem; color: var(--muted); margin-bottom: .35rem; }
+    .frame { position: relative; aspect-ratio: 9 / 16; background: #111820; border-radius: 12px; overflow: hidden; }
+    .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .frame .ph { position: absolute; inset: 0; display: grid; place-items: center; color: #c9d3dc; font-size: .95rem; text-align: center; padding: 1rem; }
+    .hint { font-size: .85rem; color: var(--muted); margin: .8rem 0 0; }
+    ol.check { margin: 0; padding-left: 1.3rem; }
+    ol.check li { margin-bottom: .7rem; }
+    ol.check strong { color: var(--ink); }
+    ol.check p { margin: .2rem 0 0; }
+    .printbtn { background: none; border: 1px solid var(--border); border-radius: 999px; padding: .35rem .9rem; font-size: .85rem; cursor: pointer; color: var(--body); margin-left: auto; }
+    .task { font-size: 1.05rem; color: var(--ink); margin: 0 0 .5rem; }
+    .criteria { font-size: .95rem; margin: 0 0 .8rem; }
+    textarea { width: 100%; min-height: 140px; border: 1px solid var(--border); border-radius: 10px; padding: .8rem; font: inherit; resize: vertical; }
+    .saved { font-size: .8rem; color: var(--muted); }
+    .done-row { display: flex; align-items: center; gap: .6rem; font-size: 1.05rem; color: var(--ink); cursor: pointer; }
+    .done-row input { width: 1.4rem; height: 1.4rem; accent-color: var(--teal); }
+    .nextrow { text-align: center; margin-top: 1.5rem; }
+    .nextrow .why { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+    .lock { text-align: center; }
+  </style>
+
+  <section class="c-card lock no-print" id="locked" hidden>
+    <h1>這一課還沒開放</h1>
+    <p id="lock-msg"></p>
+    <a class="c-btn" id="lock-go" href={`${COURSE_BASE}/`}>回到課程首頁</a>
+  </section>
+
+  <div id="content">
+    <section class="c-card">
+      <div class="c-eyebrow">{eyebrow}</div>
+      <h1>{lesson.title}</h1>
+      <p class="goal">🎯 {lesson.goal}</p>
+    </section>
+
+    <section class="c-card no-print">
+      <h2><span class="num">1</span>看影片</h2>
+      <div class="videos">
+        {lesson.videos.map((v) => (
+          <div class="video">
+            <div class="tag">{v.label}（{v.code}）</div>
+            <div class="frame">
+              {v.yt
+                ? <iframe src={`https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&modestbranding=1&playsinline=1`} title={`${v.label} ${v.code}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                : <div class="ph">影片準備中<br />（{v.code}）</div>}
+            </div>
+          </div>
+        ))}
+      </div>
+      {lesson.videos.length > 1 && <p class="hint">先看主片，再看答案片。</p>}
+    </section>
+
+    {lesson.checklistTitle && (
+      <section class="c-card">
+        <h2><span class="num">2</span>檢核表｜{lesson.checklistTitle}<button class="printbtn no-print" type="button" onclick="window.print()">列印／存 PDF</button></h2>
+        {lesson.checklist
+          ? <ol class="check">{lesson.checklist.map((c) => <li><strong>{c.title}</strong>{c.detail && <p>{c.detail}</p>}</li>)}</ol>
+          : <p class="hint">文字版檢核表整理中，先以答案片內容為準。</p>}
+      </section>
+    )}
+
+    <section class="c-card">
+      <h2><span class="num">{lesson.checklistTitle ? 3 : 2}</span>練習</h2>
+      <p class="task">{lesson.practice}</p>
+      <p class="criteria">✅ 完成標準：{lesson.criteria}</p>
+      <textarea id="note" class="no-print" placeholder="可以直接寫在這裡（只存在你自己的瀏覽器，別人看不到）"></textarea>
+      <div class="saved no-print" id="saved"></div>
+    </section>
+
+    <section class="c-card no-print">
+      <label class="done-row"><input type="checkbox" id="done" />我已經完成這一課的練習</label>
+      <div class="nextrow">
+        {next
+          ? <a class="c-btn" id="next" href={lessonUrl(next.n)} aria-disabled="true">下一課：第 {next.n} 課</a>
+          : <a class="c-btn" id="next" href={`${COURSE_BASE}/`} aria-disabled="true">回到課程首頁</a>}
+        <div class="why" id="why">練習完成並打勾後，才能進下一課</div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline slot="scripts" define:vars={{ n: lesson.n, needs, nextN: next ? next.n : null }}>
+    (function () {
+      var Y = window.YKC, p = Y.load();
+      if (!Y.unlocked(p, n)) {
+        document.getElementById('content').hidden = true;
+        document.getElementById('locked').hidden = false;
+        var missing = needs.filter(function (m) { return !Y.isDone(p, m); });
+        document.getElementById('lock-msg').textContent = '請先完成第 ' + missing.join('、') + ' 課，這一課就會打開。';
+        var go = document.getElementById('lock-go');
+        go.href = Y.C.base + '/' + missing[0] + '/';
+        go.textContent = '前往第 ' + missing[0] + ' 課';
+        return;
+      }
+      p.last = n; Y.save(p);
+      var box = document.getElementById('done'), nextBtn = document.getElementById('next'), why = document.getElementById('why');
+      var note = document.getElementById('note'), saved = document.getElementById('saved');
+      note.value = p.notes[n] || '';
+      var t;
+      note.addEventListener('input', function () {
+        clearTimeout(t);
+        t = setTimeout(function () { var q = Y.load(); q.notes[n] = note.value; Y.save(q); saved.textContent = '已自動儲存'; }, 400);
+      });
+      function render() {
+        var q = Y.load(), d = Y.isDone(q, n);
+        box.checked = d;
+        var ok = d && (nextN === null || Y.unlocked(q, nextN));
+        nextBtn.setAttribute('aria-disabled', ok ? 'false' : 'true');
+        why.hidden = ok;
+        if (d && nextN !== null && !Y.unlocked(q, nextN)) why.textContent = '下一課需要先完成第 ' + Y.C.unlock[nextN].filter(function (m) { return !Y.isDone(q, m); }).join('、') + ' 課';
+        var c = document.getElementById('c-count'); if (c) c.textContent = '已完成 ' + q.done.length + ' / ' + Y.C.lessons.length + ' 課';
+      }
+      box.addEventListener('change', function () {
+        var q = Y.load();
+        q.done = q.done.filter(function (m) { return m !== n; });
+        if (box.checked) q.done.push(n);
+        Y.save(q); render();
+      });
+      render();
+    })();
+  </script>
+</CourseLayout>
