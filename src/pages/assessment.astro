@@ -499,6 +499,16 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
         trackShare('result_copy');
       });
 
+      // 首頁勾選帶過來（/assessment/?pre=a,b,c；代號對照 index.astro 的 SIGNALS）
+      const PREFILL = { a: '下午續航力斷崖', b: '睡滿還是累', c: '報告上有紅字還沒處理' };
+      const pre = new URLSearchParams(location.search).get('pre');
+      if (pre) {
+        pre.split(',').forEach(k => {
+          const box = [...document.querySelectorAll('input[name="alarm"]')].find(i => i.value === PREFILL[k]);
+          if (box) { box.checked = true; box.closest('.check-item').classList.add('active'); }
+        });
+      }
+
       window.addEventListener('pageshow', calculateScore);
       calculateScore();
     </script>
