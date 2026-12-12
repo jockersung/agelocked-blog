@@ -17,7 +17,7 @@ import FortyIntro from '../components/FortyIntro.astro';
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
     <script is:inline>
       const homeOptions = new URLSearchParams(location.search);
-      if (homeOptions.has('lite') && !homeOptions.has('3d')) document.documentElement.classList.add('text-home');
+      if (!homeOptions.has('3d')) document.documentElement.classList.add('text-home');
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,27 +40,33 @@ import FortyIntro from '../components/FortyIntro.astro';
       body { font-family: 'Noto Serif TC', serif; color: var(--body); background: var(--bg); margin: 0; }
 
       :global(html:not(.text-home)) #home-report:not(:target) { display:none; }
+      :global(html.text-home) .city { display:none; }
+      .island-home-entry { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.85rem 6vw; background:#e5f0eb; color:#1f5c5c; font-family:'Noto Serif TC',serif; }
+      .island-home-entry a { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:.5rem 1rem; border-radius:8px; background:#1f5c5c; color:white; font-weight:700; white-space:nowrap; text-decoration:none; }
+      .island-home-entry a:focus-visible { outline:3px solid #e0a43a; outline-offset:3px; }
+      @media(max-width:600px) { .island-home-entry { flex-wrap:wrap; } .island-home-entry a { width:100%; } }
 
       /* --- HERO --- */
-      .hero { padding: 8rem 6vw 6rem; background: var(--ink); color: #fff; position: relative; overflow: hidden; }
-      .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
-      .hero-label { font-family: 'DM Mono', monospace; font-size: 0.95rem; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem; display: block; }
-      .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 300; line-height: 1.25; margin-bottom: 2rem; color: #fff; }
+      .hero { padding: 3rem 6vw 3.5rem; background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+      .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 3.5rem; align-items: center; position: relative; z-index: 1; }
+      .hero-label { font-family: 'DM Mono', monospace; font-size: 0.9rem; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.85rem; display: block; }
+      .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 3.5vw, 3.05rem); font-weight: 300; line-height: 1.2; margin: 0 0 0.75rem 0; color: #fff; }
       .hero-title span { display: block; color: #6de8df; }
-      .hero-tagline { margin: -1.1rem 0 1.5rem; color: #e3f4f2; font-size: 1rem; }
-      
-      .hero-checklist { list-style: none; padding: 0; margin: 0 0 2.5rem 0; }
-      .hero-checklist li { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.95rem 0.8rem 0.95rem 2.4rem; position: relative; border-bottom: 1px solid rgba(255,255,255,0.08); font-weight: 300; }
+      .hero-title em { color: #6de8df; font-style: italic; }
+      .hero-sub { font-size: 1.05rem; line-height: 1.7; color: rgba(255,255,255,0.82); font-weight: 300; margin: 0 0 1.15rem 0; }
+
+      .hero-checklist { list-style: none; padding: 0; margin: 0 0 1.4rem 0; }
+      .hero-checklist li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.5rem 0.6rem 0.5rem 2.2rem; position: relative; border-bottom: 1px solid rgba(255,255,255,0.08); font-weight: 300; }
       .hero-checklist li:last-child { border-bottom: none; }
-      .hero-checklist li::before { content: '☑'; color: #6de8df; font-size: 1.2rem; position: absolute; left: 0.5rem; top: 1rem; flex-shrink: 0; }
-      .li-main { font-size: 1.15rem; color: #fff; font-weight: 400; line-height: 1.6; }
-      .li-sub { font-size: 1.05rem; color: rgba(255,255,255,0.6); line-height: 1.7; font-weight: 300; }
+      .hero-checklist li::before { content: '☑'; color: #6de8df; font-size: 1.05rem; position: absolute; left: 0.4rem; top: 0.55rem; flex-shrink: 0; }
+      .li-main { font-size: 1.05rem; color: #fff; font-weight: 400; line-height: 1.45; }
+      .li-sub { font-size: 0.94rem; color: rgba(255,255,255,0.68); line-height: 1.5; font-weight: 300; }
 
       /* Hero CTA 按鈕組 */
-      .hero-cta-group { display: flex; flex-direction: column; gap: 1rem; }
-      .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 1.2rem 2.5rem; background: var(--teal); color: #fff; text-decoration: none; font-family: 'DM Mono', monospace; font-size: 1.15rem; letter-spacing: 0.15em; border-radius: 2px; transition: all 0.3s; }
+      .hero-cta-group { display: flex; flex-direction: column; gap: 0.75rem; }
+      .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 1.05rem 2.2rem; background: var(--teal); color: #fff; text-decoration: none; font-family: 'DM Mono', monospace; font-size: 1.1rem; letter-spacing: 0.12em; border-radius: 2px; transition: all 0.3s; }
       .btn-primary:hover { background: #6de8df; color: var(--ink); transform: translateY(-2px); }
-      .btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 1rem 2rem; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.8); text-decoration: none; font-family: 'DM Mono', monospace; font-size: 1.05rem; letter-spacing: 0.15em; border-radius: 2px; transition: all 0.3s; }
+      .btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 2rem; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.85); text-decoration: none; font-family: 'DM Mono', monospace; font-size: 1.02rem; letter-spacing: 0.12em; border-radius: 2px; transition: all 0.3s; }
       .btn-secondary:hover { border-color: rgba(255,255,255,0.8); color: #fff; }
 
       .hero-image-box { width: 100%; aspect-ratio: 4/5; background: linear-gradient(135deg, rgba(26,140,130,0.1) 0%, rgba(255,255,255,0.05) 100%); border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-family: 'DM Mono', monospace; font-size: 1rem; overflow: hidden; }
@@ -75,7 +81,7 @@ import FortyIntro from '../components/FortyIntro.astro';
       .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; }
       .pain-card { background: #fff; padding: 2.5rem 2rem; border-top: 3px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.03); border-radius: 2px; }
       .pain-card h3 { font-size: 1.35rem; color: var(--ink); margin-top: 0; margin-bottom: 0.8rem; }
-      .pain-card-tried { font-size: 1rem; color: var(--muted); font-weight: 400; background: var(--bg); padding: 0.6rem 1rem; border-left: 2px solid var(--border); margin-bottom: 1.2rem; line-height: 1.6; font-family: 'DM Mono', monospace; letter-spacing: 0.04em; }
+      .pain-card-tried { font-size: 1rem; color: #475569; font-weight: 400; background: var(--bg); padding: 0.6rem 1rem; border-left: 2px solid var(--border); margin-bottom: 1.2rem; line-height: 1.6; font-family: 'DM Mono', monospace; letter-spacing: 0.04em; }
       .pain-card p { font-size: 1.15rem; line-height: 1.8; color: var(--body); margin: 0; font-weight: 300; }
 
       /* --- SOLUTION / COMPARE --- */
@@ -110,8 +116,17 @@ import FortyIntro from '../components/FortyIntro.astro';
       .deliverable-card { padding: 2rem 1.75rem; border: 1px solid var(--border); border-top: 3px solid var(--teal); border-radius: 2px; background: var(--teal-pale); }
       .deliverable-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: var(--teal); font-weight: 300; line-height: 1; margin-bottom: 0.75rem; display: block; }
       .deliverable-title { font-size: 1.25rem; color: var(--ink); font-weight: 500; margin: 0 0 0.8rem 0; }
-      .deliverable-desc { font-size: 1.1rem; color: var(--muted); line-height: 1.75; margin: 0; font-weight: 300; }
-      .deliverable-note { max-width: 700px; margin: 3.5rem auto 0; text-align: center; font-size: 1.15rem; color: var(--body); line-height: 1.9; font-weight: 300; }
+      .deliverable-desc { font-size: 1.08rem; color: var(--body); line-height: 1.75; margin: 0; font-weight: 400; }
+      .sample-preview { max-width: 1000px; margin: 2.5rem auto 0; padding: 1.75rem 2rem; background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 2px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+      .sample-preview-info { flex: 1 1 540px; }
+      .sample-preview-label { font-family: 'DM Mono', monospace; font-size: 0.85rem; letter-spacing: 0.2em; color: var(--teal); display: block; margin-bottom: 0.4rem; }
+      .sample-preview-title { font-size: 1.15rem; color: var(--ink); font-weight: 500; margin: 0 0 0.75rem 0; }
+      .sample-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .sample-tag { font-family: 'DM Mono', monospace; font-size: 0.88rem; padding: 0.35rem 0.75rem; border-radius: 2px; background: #fff; border: 1px solid var(--border); color: var(--ink); }
+      .sample-tag.p1 { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-pale); font-weight: 500; }
+      .sample-preview-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 1.5rem; background: var(--ink); color: #fff; text-decoration: none; font-family: 'DM Mono', monospace; font-size: 0.95rem; letter-spacing: 0.1em; border-radius: 2px; white-space: nowrap; transition: background 0.2s; }
+      .sample-preview-btn:hover { background: var(--teal); }
+      .deliverable-note { max-width: 700px; margin: 2.5rem auto 0; text-align: center; font-size: 1.15rem; color: var(--body); line-height: 1.9; font-weight: 300; }
 
       /* --- FEATURED ARTICLES --- */
       .featured-section { padding: 6rem 6vw; background: var(--bg-warm); }
@@ -120,15 +135,15 @@ import FortyIntro from '../components/FortyIntro.astro';
       .featured-card:hover { box-shadow: 0 8px 28px rgba(26,140,130,0.10); transform: translateY(-3px); }
       .featured-card-label { font-family: 'DM Mono', monospace; font-size: 0.85rem; letter-spacing: 0.2em; color: var(--teal); text-transform: uppercase; }
       .featured-card-title { font-family: 'Noto Serif TC', serif; font-size: 1.2rem; color: var(--ink); line-height: 1.6; margin: 0; font-weight: 500; }
-      .featured-card-desc { font-size: 1.1rem; color: var(--muted); line-height: 1.75; margin: 0; font-weight: 300; flex: 1; }
+      .featured-card-desc { font-size: 1.08rem; color: #475569; line-height: 1.75; margin: 0; font-weight: 400; flex: 1; }
       .featured-card-cta { font-family: 'DM Mono', monospace; font-size: 0.95rem; color: var(--teal); letter-spacing: 0.1em; margin-top: 0.4rem; }
 
       /* --- CTA SECTION --- */
       .cta-section { padding: 6rem 6vw; background: var(--ink); color: #fff; text-align: center; }
-      .cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 300; margin-bottom: 1.5rem; }
-      .cta-sub { font-size: 1.2rem; color: rgba(255,255,255,0.7); margin-bottom: 3rem; font-weight: 300; line-height: 2;}
+      .cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 300; margin-bottom: 1.5rem; color: #fff; }
+      .cta-sub { font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-bottom: 3rem; font-weight: 300; line-height: 2;}
       .cta-btn-group { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
-      .cta-divider { font-family: 'DM Mono', monospace; font-size: 0.95rem; color: rgba(255,255,255,0.4); letter-spacing: 0.2em; }
+      .cta-divider { font-family: 'DM Mono', monospace; font-size: 0.95rem; color: rgba(255,255,255,0.65); letter-spacing: 0.2em; }
 
       @media (max-width: 900px) {
         .hero-inner, .solution-grid, .authority-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -146,40 +161,36 @@ import FortyIntro from '../components/FortyIntro.astro';
     <RiversideIsland />
     <div id="home-report">
     <Header />
+    <nav class="island-home-entry" aria-label="健康島入口">
+      <span>🏝 用健康島地圖，探索身體訊號與文章</span>
+      <a href="/?3d">進入健康島 →</a>
+    </nav>
 
     <section class="hero">
       <div class="hero-inner">
         <div>
           <span class="hero-label">生物醫學專員 · 15年醫療研究背景</span>
           <h1 class="hero-title">{BRAND_NAME} <span>身體重開機</span></h1>
-          <p class="hero-tagline">給把健康排最後的你</p>
+          <p class="hero-sub">給把健康排最後的你——專為 35–50 歲撐起工作與家庭、卻開始感覺電力見底的你，用科學實證找出該先調整的那一件事。</p>
           
           <ul class="hero-checklist">
             <li>
-              <span class="li-main">明明睡了 8 小時，一到下午就腦霧</span>
-              <span class="li-sub">咖啡只撐一小時，然後又塌下去。腦袋就是轉不動，你自己也知道，但沒辦法。</span>
+              <span class="li-main">明明睡滿 8 小時，下午卻腦霧斷電</span>
+              <span class="li-sub">咖啡只撐一小時，四點後就在等今天結束。</span>
             </li>
             <li>
-              <span class="li-main">B 群吃了、鐵劑試了、朋友推薦的也買了——還是一樣累</span>
-              <span class="li-sub">你開始懷疑是不是自己體質的問題，而不是補充品的問題。</span>
+              <span class="li-main">B 群、鐵劑換了好幾輪，還是一樣累</span>
+              <span class="li-sub">不是補得不夠，而是還沒找到真正拖累修復的源頭。</span>
             </li>
             <li>
-              <span class="li-main">每年體檢都有紅字，醫生說多休息</span>
-              <span class="li-sub">出了診間，沒有一件事可以改變。紅字明年還在。</span>
-            </li>
-            <li>
-              <span class="li-main">感冒剛好，嘴破又來；嘴破好了，肩頸又卡住</span>
-              <span class="li-sub">不是大病，但從來沒有「完全正常」的狀態，身體一直有事。</span>
-            </li>
-            <li>
-              <span class="li-main">以前可以撐到晚上九點還清醒</span>
-              <span class="li-sub">現在下午四點之後，你就在等今天結束。你知道這不對，但不知道從哪裡改。</span>
+              <span class="li-main">每年體檢都有紅字，醫生只說「多休息」</span>
+              <span class="li-sub">出了診間不知道從何改起，明年紅字還是在。</span>
             </li>
           </ul>
 
           <div class="hero-cta-group">
-            <a href="/prescan" class="btn-primary">📊 我有健檢數據，直接填資料表</a>
-            <a href="/assessment" class="btn-secondary">⚡ 先做 1 分鐘身體警報評估</a>
+            <a href="/assessment/" class="btn-primary">⚡ 先做 1 分鐘身體警報評估</a>
+            <a href="/prescan/" class="btn-secondary">📊 我有健檢數據，直接填資料表</a>
           </div>
         </div>
         
@@ -298,6 +309,18 @@ import FortyIntro from '../components/FortyIntro.astro';
           <p class="deliverable-desc">具體到可以每週追蹤進度，不是貼在冰箱上三天就忘記的「健康建議」。</p>
         </div>
       </div>
+      <div class="sample-preview">
+        <div class="sample-preview-info">
+          <span class="sample-preview-label">起點整理示例預覽</span>
+          <p class="sample-preview-title">把健檢紅字與穿戴數據疊在一起後，會先幫你排出 90 天先後順序：</p>
+          <div class="sample-tags">
+            <span class="sample-tag p1">P1 優先：夜間睡眠與 HRV 恢復</span>
+            <span class="sample-tag">P2 觀察：TG / HDL 與空腹血糖趨勢</span>
+            <span class="sample-tag">P3 暫緩：重複堆疊的單一維他命</span>
+          </div>
+        </div>
+        <a href="/sample/" class="sample-preview-btn">看完整起點整理示例 →</a>
+      </div>
       <p class="deliverable-note">
         盲目補充只會浪費時間與金錢。<br>
         先整理你的身體在哪些面向需要優先關注，再決定要從哪裡開始調整。
@@ -341,12 +364,12 @@ import FortyIntro from '../components/FortyIntro.astro';
         完成評估後，傳送你的結果，獲取個人化的 90 天生活調整優先建議。
       </p>
       <div class="cta-btn-group">
-        <a href="/prescan" class="btn-primary" style="font-size: 1.15rem; padding: 1.2rem 3rem;">
-          📊 帶健檢數據來，直接整理方向
-        </a>
-        <span class="cta-divider">— 還沒有健檢數據？ —</span>
-        <a href="/assessment" class="btn-secondary" style="font-size:1.05rem;">
+        <a href="/assessment/" class="btn-primary" style="font-size: 1.15rem; padding: 1.2rem 3rem;">
           ⚡ 先做 1 分鐘身體警報評估
+        </a>
+        <span class="cta-divider">— 已經手邊有健檢報告？ —</span>
+        <a href="/prescan/" class="btn-secondary" style="font-size:1.05rem;">
+          📊 帶健檢數據來，直接整理方向
         </a>
       </div>
     </section>

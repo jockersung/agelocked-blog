@@ -69,10 +69,20 @@ import HeaderLink from './HeaderLink.astro';
     allPosts = await res.json();
   }
 
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function highlight(text: string, q: string): string {
-    if (!q) return text;
-    const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return text.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
+    const safeText = escapeHtml(text);
+    if (!q) return safeText;
+    const esc = escapeHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return safeText.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
   }
 
   function renderResults(query: string) {
@@ -87,7 +97,7 @@ import HeaderLink from './HeaderLink.astro';
     );
 
     if (!matched.length) {
-      results.innerHTML = `<p class="no-result">沒有找到「${query}」相關文章</p>`;
+      results.innerHTML = `<p class="no-result">沒有找到「${escapeHtml(query)}」相關文章</p>`;
       return;
     }
 
