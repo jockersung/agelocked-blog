@@ -1,386 +1,237 @@
 ---
+// 首頁＝單一目標的登錄頁：讓訪客開始「1 分鐘身體警報評估」。
+// 健康島（3D 地圖、島主動畫、到站語音）與 40 歲開場區塊已從首頁移除，元件檔仍保留。
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import RiversideIsland from '../components/RiversideIsland.astro';
 import { Image } from 'astro:assets';
-import heroImg from '../assets/生活空間感.png';
 import profileImg from '../assets/profile.webp';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
-import { BRAND_NAME, SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import FortyIntro from '../components/FortyIntro.astro';
+// 數字人介紹影片：把 9:16 的 mp4 放到 public/home/ 後填上路徑（例如 '/home/jason-intro.mp4'）。
+// 留空時顯示 Jason 照片。
+const HERO_VIDEO = '';
+const HERO_POSTER = '/home/jason-intro.webp';
+
+// 首頁勾選 → 帶進評估頁（assessment.astro 的 PREFILL 對照同一組代號）
+const SIGNALS = [
+  { key: 'a', text: '睡滿 8 小時，下午還是腦霧' },
+  { key: 'b', text: '保健品換了好幾輪，還是累' },
+  { key: 'c', text: '體檢有紅字，不知道從哪裡改' },
+];
 ---
 
 <!doctype html>
 <html lang="zh-TW">
   <head>
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-    <script is:inline>
-      const homeOptions = new URLSearchParams(location.search);
-      if (!homeOptions.has('3d')) document.documentElement.classList.add('text-home');
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&family=Noto+Serif+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Noto+Serif+TC:wght@400;500;700&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --teal:       #1a8c82;
-        --teal-dark:  #116b63;
-        --teal-pale:  rgba(26,140,130,0.07);
-        --gold:       #b8935a;
-        --gold-pale:  rgba(184,147,90,0.09);
-        --ink:        #111820;
-        --body:       #3a4a58;
-        --muted:      #7a8fa0;
-        --border:     rgba(30,70,100,0.09);
-        --bg:         #f8f9fb;
-        --bg-warm:    #faf8f5;
+        --teal: #1a8c82;
+        --teal-light: #6de8df;
+        --teal-pale: rgba(26,140,130,0.07);
+        --gold: #b8935a;
+        --ink: #111820;
+        --body: #3a4a58;
+        --muted: #6b7f90;
+        --border: rgba(30,70,100,0.1);
+        --bg: #f8f9fb;
       }
       * { box-sizing: border-box; }
       body { font-family: 'Noto Serif TC', serif; color: var(--body); background: var(--bg); margin: 0; }
-
-      :global(html:not(.text-home)) #home-report:not(:target) { display:none; }
-      :global(html.text-home) .city { display:none; }
-      .island-home-entry { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.85rem 6vw; background:#e5f0eb; color:#1f5c5c; font-family:'Noto Serif TC',serif; }
-      .island-home-entry a { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:.5rem 1rem; border-radius:8px; background:#1f5c5c; color:white; font-weight:700; white-space:nowrap; text-decoration:none; }
-      .island-home-entry a:focus-visible { outline:3px solid #e0a43a; outline-offset:3px; }
-      @media(max-width:600px) { .island-home-entry { flex-wrap:wrap; } .island-home-entry a { width:100%; } }
+      .wrap { max-width: 1000px; margin: 0 auto; }
 
       /* --- HERO --- */
-      .hero { padding: 3rem 6vw 3.5rem; background: var(--ink); color: #fff; position: relative; overflow: hidden; }
-      .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 3.5rem; align-items: center; position: relative; z-index: 1; }
-      .hero-label { font-family: 'DM Mono', monospace; font-size: 0.9rem; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.85rem; display: block; }
-      .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 3.5vw, 3.05rem); font-weight: 300; line-height: 1.2; margin: 0 0 0.75rem 0; color: #fff; }
-      .hero-title span { display: block; color: #6de8df; }
-      .hero-title em { color: #6de8df; font-style: italic; }
-      .hero-sub { font-size: 1.05rem; line-height: 1.7; color: rgba(255,255,255,0.82); font-weight: 300; margin: 0 0 1.15rem 0; }
+      .hero { padding: 2.2rem 6vw 3rem; background: var(--ink); color: #fff; }
+      .hero-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
+      .hero-label { display: block; margin-bottom: .7rem; color: var(--gold); font-size: .95rem; letter-spacing: .06em; }
+      .hero-title { margin: 0 0 1.4rem; font-size: clamp(1.75rem, 4.2vw, 2.7rem); font-weight: 700; line-height: 1.3; color: #fff; }
+      .hero-title span { display: block; color: var(--teal-light); }
+      .hero-q { margin: 0 0 .6rem; font-size: 1rem; color: rgba(255,255,255,.75); }
 
-      .hero-checklist { list-style: none; padding: 0; margin: 0 0 1.4rem 0; }
-      .hero-checklist li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.5rem 0.6rem 0.5rem 2.2rem; position: relative; border-bottom: 1px solid rgba(255,255,255,0.08); font-weight: 300; }
-      .hero-checklist li:last-child { border-bottom: none; }
-      .hero-checklist li::before { content: '☑'; color: #6de8df; font-size: 1.05rem; position: absolute; left: 0.4rem; top: 0.55rem; flex-shrink: 0; }
-      .li-main { font-size: 1.05rem; color: #fff; font-weight: 400; line-height: 1.45; }
-      .li-sub { font-size: 0.94rem; color: rgba(255,255,255,0.68); line-height: 1.5; font-weight: 300; }
+      .signals { list-style: none; padding: 0; margin: 0 0 1.3rem; display: grid; gap: .5rem; }
+      .signals label { display: flex; align-items: center; gap: .75rem; min-height: 50px; padding: .7rem .9rem; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; cursor: pointer; font-size: 1.05rem; color: #fff; transition: background .15s, border-color .15s; }
+      .signals input { width: 22px; height: 22px; flex-shrink: 0; accent-color: var(--teal-light); cursor: pointer; }
+      .signals label:has(input:checked) { background: rgba(109,232,223,.12); border-color: var(--teal-light); }
+      .signals label:focus-within { outline: 3px solid #e0a43a; outline-offset: 2px; }
 
-      /* Hero CTA 按鈕組 */
-      .hero-cta-group { display: flex; flex-direction: column; gap: 0.75rem; }
-      .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 1.05rem 2.2rem; background: var(--teal); color: #fff; text-decoration: none; font-family: 'DM Mono', monospace; font-size: 1.1rem; letter-spacing: 0.12em; border-radius: 2px; transition: all 0.3s; }
-      .btn-primary:hover { background: #6de8df; color: var(--ink); transform: translateY(-2px); }
-      .btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 2rem; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.85); text-decoration: none; font-family: 'DM Mono', monospace; font-size: 1.02rem; letter-spacing: 0.12em; border-radius: 2px; transition: all 0.3s; }
-      .btn-secondary:hover { border-color: rgba(255,255,255,0.8); color: #fff; }
+      .btn-primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 1rem 1.5rem; background: var(--teal); color: #fff; text-decoration: none; font-size: 1.15rem; font-weight: 700; border-radius: 10px; transition: background .2s, transform .2s; }
+      .btn-primary:hover { background: var(--teal-light); color: var(--ink); transform: translateY(-1px); }
+      .btn-note { margin: .5rem 0 0; text-align: center; font-size: .9rem; color: rgba(255,255,255,.65); }
+      .text-link { display: inline-block; margin-top: .9rem; color: rgba(255,255,255,.85); font-size: .95rem; text-underline-offset: 3px; }
+      .trust { margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .9rem; line-height: 1.7; color: rgba(255,255,255,.7); }
 
-      .hero-image-box { width: 100%; aspect-ratio: 4/5; background: linear-gradient(135deg, rgba(26,140,130,0.1) 0%, rgba(255,255,255,0.05) 100%); border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-family: 'DM Mono', monospace; font-size: 1rem; overflow: hidden; }
-      .hero-image-box img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+      .hero-media { width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 9/16; border-radius: 14px; overflow: hidden; background: #1c2732; border: 1px solid rgba(255,255,255,.12); }
+      .hero-media video, .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .hero-media.photo { aspect-ratio: 4/5; }
 
-      /* --- PAIN SECTION --- */
-      .pain-section { padding: 6rem 6vw; background: var(--bg-warm); }
-      .section-header { text-align: center; max-width: 800px; margin: 0 auto 4rem; }
-      .section-label { font-family: 'DM Mono', monospace; font-size: 0.95rem; letter-spacing: 0.3em; color: var(--teal); margin-bottom: 1rem; display: block; }
-      .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3rem); color: var(--ink); font-weight: 300; line-height: 1.3; margin: 0 0 1.5rem 0; }
-      .section-subtitle { font-size: 1.25rem; line-height: 2; color: var(--body); font-weight: 300; }
-      .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; }
-      .pain-card { background: #fff; padding: 2.5rem 2rem; border-top: 3px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.03); border-radius: 2px; }
-      .pain-card h3 { font-size: 1.35rem; color: var(--ink); margin-top: 0; margin-bottom: 0.8rem; }
-      .pain-card-tried { font-size: 1rem; color: #475569; font-weight: 400; background: var(--bg); padding: 0.6rem 1rem; border-left: 2px solid var(--border); margin-bottom: 1.2rem; line-height: 1.6; font-family: 'DM Mono', monospace; letter-spacing: 0.04em; }
-      .pain-card p { font-size: 1.15rem; line-height: 1.8; color: var(--body); margin: 0; font-weight: 300; }
+      /* --- 共用段落 --- */
+      section.block { padding: 4rem 6vw; }
+      section.block.alt { background: #fff; }
+      .block-label { display: block; margin-bottom: .6rem; font-family: 'DM Mono', monospace; font-size: .85rem; letter-spacing: .2em; color: var(--teal); }
+      .block h2 { margin: 0 0 1.2rem; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.4; color: var(--ink); }
+      .block p { font-size: 1.08rem; line-height: 1.85; margin: 0 0 1rem; }
 
-      /* --- SOLUTION / COMPARE --- */
-      .solution-section { padding: 6rem 6vw; background: #fff; }
-      .solution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 0 auto; align-items: start; }
-      .compare-box { padding: 2rem; background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--muted); margin-bottom: 1.5rem; }
-      .compare-box.mine { border-left-color: var(--teal); background: var(--teal-pale); }
-      .compare-title { font-size: 1.05rem; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 0.6rem; text-transform: uppercase; font-family: 'DM Mono', monospace;}
-      .compare-box.mine .compare-title { color: var(--teal); }
-      .compare-text { font-size: 1.2rem; color: var(--ink); font-weight: 400; line-height: 1.7; }
+      /* 你會拿到什麼 */
+      .sample { padding: 1.5rem; background: var(--teal-pale); border-left: 4px solid var(--teal); border-radius: 6px; }
+      .sample ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+      .sample li { padding: .75rem 1rem; background: #fff; border: 1px solid var(--border); border-radius: 6px; font-size: 1.05rem; color: var(--ink); }
+      .sample li b { margin-right: .5rem; font-family: 'DM Mono', monospace; color: var(--teal); }
+      .sample-link { display: inline-block; margin-top: 1rem; color: var(--teal); font-weight: 700; text-decoration: none; }
 
-      /* USP 三維框架 */
-      .usp-framework { margin-top: 1.5rem; padding: 1.8rem; background: var(--ink); border-radius: 2px; }
-      .usp-framework-title { font-family: 'DM Mono', monospace; font-size: 0.9rem; letter-spacing: 0.25em; color: #6de8df; text-transform: uppercase; margin-bottom: 1.2rem; display: block; }
-      .usp-row { display: flex; align-items: flex-start; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
-      .usp-row:last-child { border-bottom: none; }
-      .usp-tag { font-family: 'DM Mono', monospace; font-size: 0.95rem; color: var(--gold); white-space: nowrap; padding-top: 0.15rem; min-width: 6.5rem; }
-      .usp-desc { font-size: 1.1rem; color: rgba(255,255,255,0.7); line-height: 1.6; font-weight: 300; }
+      /* 怎麼進行 */
+      .steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: step; }
+      .steps li { counter-increment: step; padding: 1.4rem 1.2rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 1.05rem; line-height: 1.7; color: var(--ink); }
+      .steps li::before { content: counter(step); display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-bottom: .7rem; border-radius: 50%; background: var(--teal); color: #fff; font-family: 'DM Mono', monospace; }
 
-      /* --- AUTHORITY --- */
-      .authority-section { padding: 6rem 6vw; background: var(--bg-warm); }
-      .authority-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1000px; margin: 0 auto; align-items: center; }
-      .auth-text { font-size: 1.2rem; line-height: 2.1; color: var(--body); font-weight: 300; margin-bottom: 0; }
-      
-      /* 將寬度設為 75%，並加上置中 */
-      .auth-image-box { width: 75%; max-width: 350px; margin: 0 auto; aspect-ratio: 1; border-radius: 2px; background: var(--gold-pale); border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-family: 'DM Mono', monospace; font-size: 1rem; overflow: hidden; box-shadow: 8px 8px 0 var(--gold-pale); }
-      .auth-image-box img { width: 100%; height: 100%; object-fit: cover; }
+      .more-link { color: var(--teal); font-weight: 700; text-decoration: none; }
 
-      /* --- DELIVERABLE SECTION --- */
-      .deliverable-section { padding: 6rem 6vw; background: #fff; }
-      .deliverable-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
-      .deliverable-card { padding: 2rem 1.75rem; border: 1px solid var(--border); border-top: 3px solid var(--teal); border-radius: 2px; background: var(--teal-pale); }
-      .deliverable-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: var(--teal); font-weight: 300; line-height: 1; margin-bottom: 0.75rem; display: block; }
-      .deliverable-title { font-size: 1.25rem; color: var(--ink); font-weight: 500; margin: 0 0 0.8rem 0; }
-      .deliverable-desc { font-size: 1.08rem; color: var(--body); line-height: 1.75; margin: 0; font-weight: 400; }
-      .sample-preview { max-width: 1000px; margin: 2.5rem auto 0; padding: 1.75rem 2rem; background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 2px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
-      .sample-preview-info { flex: 1 1 540px; }
-      .sample-preview-label { font-family: 'DM Mono', monospace; font-size: 0.85rem; letter-spacing: 0.2em; color: var(--teal); display: block; margin-bottom: 0.4rem; }
-      .sample-preview-title { font-size: 1.15rem; color: var(--ink); font-weight: 500; margin: 0 0 0.75rem 0; }
-      .sample-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-      .sample-tag { font-family: 'DM Mono', monospace; font-size: 0.88rem; padding: 0.35rem 0.75rem; border-radius: 2px; background: #fff; border: 1px solid var(--border); color: var(--ink); }
-      .sample-tag.p1 { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-pale); font-weight: 500; }
-      .sample-preview-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.9rem 1.5rem; background: var(--ink); color: #fff; text-decoration: none; font-family: 'DM Mono', monospace; font-size: 0.95rem; letter-spacing: 0.1em; border-radius: 2px; white-space: nowrap; transition: background 0.2s; }
-      .sample-preview-btn:hover { background: var(--teal); }
-      .deliverable-note { max-width: 700px; margin: 2.5rem auto 0; text-align: center; font-size: 1.15rem; color: var(--body); line-height: 1.9; font-weight: 300; }
+      /* 最後 CTA */
+      .cta-section { padding: 4rem 6vw; background: var(--ink); color: #fff; text-align: center; }
+      .cta-section h2 { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; color: #fff; }
+      .cta-section .btn-primary { max-width: 420px; margin: 0 auto; }
+      .cta-section .text-link { margin-top: 1rem; }
 
-      /* --- FEATURED ARTICLES --- */
-      .featured-section { padding: 6rem 6vw; background: var(--bg-warm); }
-      .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
-      .featured-card { display: flex; flex-direction: column; gap: 0.8rem; padding: 2rem 1.75rem; border: 1px solid var(--border); border-top: 3px solid var(--teal); border-radius: 2px; text-decoration: none; color: inherit; transition: box-shadow 0.2s, transform 0.2s; background: #fff; }
-      .featured-card:hover { box-shadow: 0 8px 28px rgba(26,140,130,0.10); transform: translateY(-3px); }
-      .featured-card-label { font-family: 'DM Mono', monospace; font-size: 0.85rem; letter-spacing: 0.2em; color: var(--teal); text-transform: uppercase; }
-      .featured-card-title { font-family: 'Noto Serif TC', serif; font-size: 1.2rem; color: var(--ink); line-height: 1.6; margin: 0; font-weight: 500; }
-      .featured-card-desc { font-size: 1.08rem; color: #475569; line-height: 1.75; margin: 0; font-weight: 400; flex: 1; }
-      .featured-card-cta { font-family: 'DM Mono', monospace; font-size: 0.95rem; color: var(--teal); letter-spacing: 0.1em; margin-top: 0.4rem; }
+      .disclaimer { padding: 1.5rem 6vw 5.5rem; background: var(--bg); border-top: 1px solid var(--border); text-align: center; }
+      .disclaimer p { max-width: 800px; margin: 0 auto; font-size: .85rem; line-height: 1.8; color: var(--muted); }
 
-      /* --- CTA SECTION --- */
-      .cta-section { padding: 6rem 6vw; background: var(--ink); color: #fff; text-align: center; }
-      .cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 300; margin-bottom: 1.5rem; color: #fff; }
-      .cta-sub { font-size: 1.2rem; color: rgba(255,255,255,0.8); margin-bottom: 3rem; font-weight: 300; line-height: 2;}
-      .cta-btn-group { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
-      .cta-divider { font-family: 'DM Mono', monospace; font-size: 0.95rem; color: rgba(255,255,255,0.65); letter-spacing: 0.2em; }
+      /* 手機底部固定 CTA */
+      .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom)); background: rgba(17,24,32,.96); transform: translateY(110%); transition: transform .25s; }
+      .sticky-cta.show { transform: none; }
+      .sticky-cta .btn-primary { min-height: 50px; font-size: 1.05rem; }
+      @media (min-width: 901px) { .sticky-cta { display: none; } .disclaimer { padding-bottom: 1.5rem; } }
 
       @media (max-width: 900px) {
-        .hero-inner, .solution-grid, .authority-grid { grid-template-columns: 1fr; gap: 3rem; }
-        
-        /* 修正手機版 Hero 圖片比例與大小 */
-        .hero-image-box { aspect-ratio: 4/5; max-width: 400px; margin: 0 auto; } 
-        
-        .auth-image-box { width: 60%; max-width: 260px; } 
-        .cta-btn-group { width: 100%; }
-        .cta-btn-group .btn-primary, .cta-btn-group .btn-secondary { width: 100%; max-width: 400px; }
+        .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+        .steps { grid-template-columns: 1fr; }
       }
     </style>
   </head>
   <body>
-    <RiversideIsland />
-    <div id="home-report">
     <Header />
-    <nav class="island-home-entry" aria-label="健康島入口">
-      <span>🏝 用健康島地圖，探索身體訊號與文章</span>
-      <a href="/?3d">進入健康島 →</a>
-    </nav>
 
     <section class="hero">
-      <div class="hero-inner">
+      <div class="wrap hero-inner">
         <div>
-          <span class="hero-label">生物醫學專員 · 15年醫療研究背景</span>
-          <h1 class="hero-title">{BRAND_NAME} <span>身體重開機</span></h1>
-          <p class="hero-sub">給把健康排最後的你——專為 35–50 歲撐起工作與家庭、卻開始感覺電力見底的你，用科學實證找出該先調整的那一件事。</p>
-          
-          <ul class="hero-checklist">
-            <li>
-              <span class="li-main">明明睡滿 8 小時，下午卻腦霧斷電</span>
-              <span class="li-sub">咖啡只撐一小時，四點後就在等今天結束。</span>
-            </li>
-            <li>
-              <span class="li-main">B 群、鐵劑換了好幾輪，還是一樣累</span>
-              <span class="li-sub">不是補得不夠，而是還沒找到真正拖累修復的源頭。</span>
-            </li>
-            <li>
-              <span class="li-main">每年體檢都有紅字，醫生只說「多休息」</span>
-              <span class="li-sub">出了診間不知道從何改起，明年紅字還是在。</span>
-            </li>
+          <span class="hero-label">給 35–50 歲、開始覺得電力見底的男性</span>
+          <h1 class="hero-title">睡滿還是累？<span>先找出身體最該先修的那一件事</span></h1>
+
+          <p class="hero-q" id="signalsQ">你最近 3 個月有這些狀況嗎？</p>
+          <ul class="signals" aria-labelledby="signalsQ">
+            {SIGNALS.map((s) => (
+              <li><label><input type="checkbox" value={s.key} data-signal />{s.text}</label></li>
+            ))}
           </ul>
 
-          <div class="hero-cta-group">
-            <a href="/assessment/" class="btn-primary">⚡ 先做 1 分鐘身體警報評估</a>
-            <a href="/prescan/" class="btn-secondary">📊 我有健檢數據，直接填資料表</a>
+          <a href="/assessment/" class="btn-primary" id="heroCta" data-cta="hero">⚡ 開始 1 分鐘評估</a>
+          <p class="btn-note">免費・不用註冊・勾完馬上看結果</p>
+          <a href="/prescan/" class="text-link" data-cta="prescan">已經有健檢報告？直接整理數據 →</a>
+
+          <p class="trust">Jason｜陽明交大應用化學・清大分子醫學<br>15 年協助臨床醫師解讀研究數據</p>
+        </div>
+
+        {HERO_VIDEO ? (
+          <div class="hero-media">
+            <video src={HERO_VIDEO} poster={HERO_POSTER} controls playsinline preload="metadata" aria-label="Jason 說明 1 分鐘評估會看到什麼"></video>
           </div>
-        </div>
-        
-        <div class="hero-image-box">
-          <Image src={heroImg} alt="在清晨找回生活餘裕與健康數據" />
-        </div>
-      </div>
-    </section>
-
-    <FortyIntro />
-
-    <section class="pain-section" id="pain">
-      <div class="section-header">
-        <span class="section-label">根本原因</span>
-        <h2 class="section-title">以為只是「初老」？<br>其實是你的身體在<em style="font-style:italic;color:var(--teal);">無限期加班</em></h2>
-        <p class="section-subtitle">
-          很多人看到上面的狀況，都覺得「年紀到了」或是「太累而已」。但從生醫角度來看，這些症狀不是獨立的。研究顯示，這類症狀組合與長期<strong>慢性低度發炎</strong>高度相關。<strong style="color:var(--teal);">幸好，生活型態是可以系統性調整的。</strong>
-        </p>
-      </div>
-      <div class="pain-grid">
-        <div class="pain-card">
-          <h3>🔋 蓄電力見底</h3>
-          <div class="pain-card-tried">你試過：週末狂睡、吃 B 群、換了好幾個品牌</div>
-          <p>補不回來——研究指出，慢性低度發炎狀態下，細胞能量代謝效率容易受到影響。補充量不是關鍵，生活型態的整體調整才是。</p>
-        </div>
-        <div class="pain-card">
-          <h3>📊 滿江紅報告</h3>
-          <div class="pain-card-tried">你試過：照醫生說多休息，買了保健品吃一堆</div>
-          <p>紅字還是在那裡——科學文獻顯示，慢性低度發炎與多項代謝指標異常高度相關。針對單一紅字分開補充，很難同時處理多個面向。</p>
-        </div>
-        <div class="pain-card">
-          <h3>🛡️ 防護網失效</h3>
-          <div class="pain-card-tried">你試過：多喝水、看診拿藥、嘴破買口內膏</div>
-          <p>好了又來——研究顯示，免疫系統長期過度活化是慢性低度發炎的核心機制之一。修復速度跟不上損耗，才會輪流出現。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="solution-section">
-      <div class="solution-grid">
-        <div>
-          <span class="section-label">思維轉換</span>
-          <h2 class="section-title">為什麼試了這麼多，還是沒用？</h2>
-          <p style="margin-top: 1.5rem; line-height: 2; font-weight: 300; font-size: 1.15rem;">因為傳統的方式是「頭痛醫頭」。面對慢性發炎這種全身性的問題，你需要的是把症狀連起來看、找到共同的根本原因，而不是一個症狀配一個保健品。</p>
-        </div>
-        <div>
-          <div class="compare-box">
-            <div class="compare-title">傳統做法：無效堆疊</div>
-            <div class="compare-text">針對單一症狀盲目吃保健品，治標不治本，最後小毛病還是輪流出現。</div>
+        ) : (
+          <div class="hero-media photo">
+            <Image src={profileImg} alt="Jason" />
           </div>
-          <div class="compare-box mine">
-            <div class="compare-title">我的做法：三維數據交叉比對</div>
-            <div class="compare-text">把三份獨立數據疊在一起，找出最值得優先關注的生活型態調整方向，再決定優先順序。</div>
-            <div class="usp-framework">
-              <span class="usp-framework-title">數據框架</span>
-              <div class="usp-row">
-                <span class="usp-tag">血液生化</span>
-                <span class="usp-desc">TG／HDL 比值、空腹血糖趨勢、相關發炎指標——對照科學研究文獻，了解這些數字與生活型態的可能關聯</span>
-              </div>
-              <div class="usp-row">
-                <span class="usp-tag">穿戴數據</span>
-                <span class="usp-desc">HRV 心率變異、睡眠分期、靜息心率趨勢——反映壓力負荷與睡眠恢復品質的客觀生活型態指標</span>
-              </div>
-              <div class="usp-row">
-                <span class="usp-tag">Prysm iO</span>
-                <span class="usp-desc">光學皮膚類胡蘿蔔素掃描——反映抗氧化營養素狀態的參考數值，補充血液數據看不到的面向</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        )}
       </div>
     </section>
 
-    <section class="authority-section">
-      <div class="authority-grid">
-        <div class="auth-image-box">
-           <Image src={profileImg} alt="profile" />
+    <section class="block alt">
+      <div class="wrap">
+        <span class="block-label">你會拿到什麼</span>
+        <h2>不是叫你多休息，<br>是告訴你先改哪一件</h2>
+        <div class="sample">
+          <ol>
+            <li><b>P1 優先</b>夜間睡眠與 HRV 恢復</li>
+            <li><b>P2 觀察</b>TG / HDL 與空腹血糖趨勢</li>
+            <li><b>P3 暫緩</b>重複堆疊的單一維他命</li>
+          </ol>
         </div>
-        <div>
-          <span class="section-label" style="margin-bottom: 1rem;">專業底線</span>
-          <h2 class="section-title" style="margin-bottom: 2rem;">我不賣奇蹟，<br>只看科學實證與數據</h2>
-          <p class="auth-text">
-            國立陽明交通大學應用化學 · 國立清華大學分子醫學背景。
-            15 年協助臨床醫師解讀研究數據、撰寫醫學論文——我在醫療體系裡做的，就是把複雜的生醫數據轉化成可以決策的語言。
-            <br><br>
-            現在我把同樣的方法用在你身上。<strong>帶上你的健檢數據，對照科學研究文獻，了解數字背後可能的生活型態意義。</strong>
-          </p>
-        </div>
+        <a href="/sample/" class="sample-link">看完整起點整理示例 →</a>
       </div>
     </section>
 
-    <section class="deliverable-section">
-      <div class="section-header">
-        <span class="section-label">你會拿到什麼</span>
-        <h2 class="section-title">完成數據收集後，<br>你將獲得一份<em style="font-style:italic;color:var(--teal);">個人化健康管理參考報告</em></h2>
-      </div>
-      <div class="deliverable-grid">
-        <div class="deliverable-card">
-          <span class="deliverable-num">01</span>
-          <h3 class="deliverable-title">個人化健康風險提示摘要</h3>
-          <p class="deliverable-desc">根據你的三份數據，說明最需要優先關注的健康面向，而不是模糊的「要多休息」。</p>
-        </div>
-        <div class="deliverable-card">
-          <span class="deliverable-num">02</span>
-          <h3 class="deliverable-title">90 天生活調整優先建議</h3>
-          <p class="deliverable-desc">第一個月該優先調整睡眠作息還是飲食結構？數據決定順序，不是感覺。</p>
-        </div>
-        <div class="deliverable-card">
-          <span class="deliverable-num">03</span>
-          <h3 class="deliverable-title">優先調整項目排序</h3>
-          <p class="deliverable-desc">你不需要同時改變所有事情。報告告訴你哪一件事先做，其他面向也比較容易跟著改善。</p>
-        </div>
-        <div class="deliverable-card">
-          <span class="deliverable-num">04</span>
-          <h3 class="deliverable-title">可追蹤的生活調整方向</h3>
-          <p class="deliverable-desc">具體到可以每週追蹤進度，不是貼在冰箱上三天就忘記的「健康建議」。</p>
-        </div>
-      </div>
-      <div class="sample-preview">
-        <div class="sample-preview-info">
-          <span class="sample-preview-label">起點整理示例預覽</span>
-          <p class="sample-preview-title">把健檢紅字與穿戴數據疊在一起後，會先幫你排出 90 天先後順序：</p>
-          <div class="sample-tags">
-            <span class="sample-tag p1">P1 優先：夜間睡眠與 HRV 恢復</span>
-            <span class="sample-tag">P2 觀察：TG / HDL 與空腹血糖趨勢</span>
-            <span class="sample-tag">P3 暫緩：重複堆疊的單一維他命</span>
-          </div>
-        </div>
-        <a href="/sample/" class="sample-preview-btn">看完整起點整理示例 →</a>
-      </div>
-      <p class="deliverable-note">
-        盲目補充只會浪費時間與金錢。<br>
-        先整理你的身體在哪些面向需要優先關注，再決定要從哪裡開始調整。
-      </p>
-    </section>
-
-    <section class="featured-section">
-      <div class="section-header">
-        <span class="section-label">先搞懂這三件事</span>
-        <h2 class="section-title" style="font-size: clamp(1.8rem, 3vw, 2.4rem);">很多人說讀完這三篇，才終於看懂自己的健檢報告</h2>
-      </div>
-      <div class="featured-grid">
-        <a href="/blog/body-signals/normal-checkup-still-tired" class="featured-card">
-          <div class="featured-card-label">健檢站</div>
-          <h3 class="featured-card-title">體檢報告沒有紅字，但你還是一直累——這不是心理問題</h3>
-          <p class="featured-card-desc">你的數值「正常」不代表你「沒問題」。讀懂這個差距，是一切的起點。</p>
-          <span class="featured-card-cta">閱讀文章 →</span>
-        </a>
-        <a href="/blog/body-signals/three-signs-chronic-inflammation" class="featured-card">
-          <div class="featured-card-label">心血管</div>
-          <h3 class="featured-card-title">感冒拖三週、睡滿還是累、傷口好得比以前慢——三件事同時出現，不是巧合</h3>
-          <p class="featured-card-desc">這三個訊號各自「不嚴重」，但同時出現時，身體在說一件很具體的事。</p>
-          <span class="featured-card-cta">閱讀文章 →</span>
-        </a>
-        <a href="/blog/chronic-inflammation/anti-inflammation-anti-aging" class="featured-card">
-          <div class="featured-card-label">臉蛋</div>
-          <h3 class="featured-card-title">抗慢性發炎就是在抗老化——這不是廣告詞，這是2000年就確立的科學</h3>
-          <p class="featured-card-desc">Inflammaging 的概念從哪裡來，為什麼它解釋了你所有那些「小問題」。</p>
-          <span class="featured-card-cta">閱讀文章 →</span>
-        </a>
-      </div>
-      <div style="text-align:center; margin-top: 3rem;">
-        <a href="/knowledge/" style="font-family:'DM Mono',monospace; font-size:1.05rem; letter-spacing:0.15em; color:var(--teal); text-decoration:none; border-bottom: 1px solid var(--teal); padding-bottom: 2px;">查看全部文章 →</a>
+    <section class="block">
+      <div class="wrap">
+        <span class="block-label">怎麼進行</span>
+        <h2>三步，不用先準備任何資料</h2>
+        <ol class="steps">
+          <li>花 1 分鐘，勾選最近 3 個月常出現的狀況</li>
+          <li>看到哪幾站在亮燈，按一下用 LINE 傳給 Jason</li>
+          <li>收到你的 90 天生活調整優先順序</li>
+        </ol>
       </div>
     </section>
 
-    <section id="cta" class="cta-section">
-      <h2 class="cta-title">停止盲目補充，先整理身體發出的訊號</h2>
-      <p class="cta-sub">
-        帶上你的健檢數據與症狀紀錄，對照科學研究文獻找出可能的關聯。<br>
-        完成評估後，傳送你的結果，獲取個人化的 90 天生活調整優先建議。
-      </p>
-      <div class="cta-btn-group">
-        <a href="/assessment/" class="btn-primary" style="font-size: 1.15rem; padding: 1.2rem 3rem;">
-          ⚡ 先做 1 分鐘身體警報評估
-        </a>
-        <span class="cta-divider">— 已經手邊有健檢報告？ —</span>
-        <a href="/prescan/" class="btn-secondary" style="font-size:1.05rem;">
-          📊 帶健檢數據來，直接整理方向
-        </a>
+    <section class="block alt">
+      <div class="wrap">
+        <span class="block-label">為什麼不是多吃保健品</span>
+        <p>累、腦霧、紅字常常不是三個問題，而是同一個源頭。一個症狀配一顆保健品，花了錢也排不出順序。先把訊號連起來看，再決定從哪裡開始。</p>
+        <a href="/knowledge/" class="more-link">想先看原理？到知識庫 →</a>
       </div>
     </section>
 
-    <div style="background:var(--bg); border-top: 1px solid var(--border); padding: 1.5rem 6vw; text-align:center;">
-      <p style="font-family:'DM Mono',monospace; font-size:0.9rem; color:var(--muted); line-height:1.9; letter-spacing:0.04em; max-width:800px; margin:0 auto;">
-        本網站內容為健康教育資訊，不構成醫療診斷、治療或處方建議。所有數據分析與生活調整建議均為非醫療性健康管理參考，不取代合格醫師或醫事人員之診斷與治療。如有健康疑慮，請諮詢合格醫療專業人員。
-      </p>
+    <section class="cta-section">
+      <h2>先花 1 分鐘，看看身體哪裡在亮燈</h2>
+      <a href="/assessment/" class="btn-primary" data-cta="bottom">⚡ 開始 1 分鐘評估</a>
+      <a href="/prescan/" class="text-link" data-cta="prescan-bottom">已經有健檢報告？直接整理數據 →</a>
+    </section>
+
+    <div class="disclaimer">
+      <p>本網站內容為健康教育資訊，不構成醫療診斷、治療或處方建議。所有數據分析與生活調整建議均為非醫療性健康管理參考，不取代合格醫師或醫事人員之診斷與治療。如有健康疑慮，請諮詢合格醫療專業人員。</p>
     </div>
 
+    <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+      <a href="/assessment/" class="btn-primary" data-cta="sticky" tabindex="-1">⚡ 開始 1 分鐘評估</a>
     </div>
+
     <Footer />
+
+    <script is:inline>
+      (function () {
+        var boxes = [].slice.call(document.querySelectorAll('[data-signal]'));
+        var assessLinks = [].slice.call(document.querySelectorAll('a[href^="/assessment/"]'));
+        var heroCta = document.getElementById('heroCta');
+
+        function update() {
+          var keys = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+          var href = keys.length ? '/assessment/?pre=' + keys.join(',') : '/assessment/';
+          assessLinks.forEach(function (a) { a.setAttribute('href', href); });
+          heroCta.textContent = keys.length ? '⚡ 你勾了 ' + keys.length + ' 項，看看哪幾站在亮燈' : '⚡ 開始 1 分鐘評估';
+        }
+        boxes.forEach(function (b) { b.addEventListener('change', update); });
+        window.addEventListener('pageshow', update);
+
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('[data-cta]');
+          if (a && window.gtag) {
+            window.gtag('event', 'home_cta_click', {
+              cta_position: a.dataset.cta,
+              signals_checked: boxes.filter(function (b) { return b.checked; }).length,
+            });
+          }
+        });
+
+        // 手機：主按鈕離開畫面後，底部出現固定按鈕
+        var sticky = document.getElementById('stickyCta');
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            var hidden = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+            sticky.classList.toggle('show', hidden);
+            sticky.setAttribute('aria-hidden', hidden ? 'false' : 'true');
+            sticky.querySelector('a').tabIndex = hidden ? 0 : -1;
+          }).observe(heroCta);
+        }
+      })();
+    </script>
   </body>
 </html>
