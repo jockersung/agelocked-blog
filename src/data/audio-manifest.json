@@ -831,14 +831,6 @@
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-03"
   },
-  "sleep-9h-brain-worklife": {
-    "seconds": 249,
-    "hash": "3337db6c2e193560",
-    "file": "/audio/sleep-9h-brain-worklife.mp3",
-    "model": "gemini-3.8-flash-tts",
-    "voice": "voice_agrq78i96bfl",
-    "updated": "2026-12-14"
-  },
   "alcohol-steals-rem-sleep": {
     "seconds": 140,
     "hash": "77698cdbd24ea69e",
@@ -851,14 +843,6 @@
     "seconds": 159,
     "hash": "5fd93ba77b25d5cc",
     "file": "/audio/creatine-resistance-training-evidence.mp3",
-    "model": "gemini-3.8-flash-tts",
-    "voice": "voice_agrq78i96bfl",
-    "updated": "2026-12-14"
-  },
-  "yale-calerie-c3-anti-aging": {
-    "seconds": 654,
-    "hash": "e9134d51e9d08126",
-    "file": "/audio/yale-calerie-c3-anti-aging.mp3",
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-14"
