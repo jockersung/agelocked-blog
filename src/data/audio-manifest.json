@@ -832,8 +832,8 @@
     "updated": "2026-12-03"
   },
   "sleep-9h-brain-worklife": {
-    "seconds": 249,
-    "hash": "3337db6c2e193560",
+    "seconds": 109,
+    "hash": "6057550586fe0bf0",
     "file": "/audio/sleep-9h-brain-worklife.mp3",
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
@@ -856,8 +856,8 @@
     "updated": "2026-12-14"
   },
   "yale-calerie-c3-anti-aging": {
-    "seconds": 654,
-    "hash": "e9134d51e9d08126",
+    "seconds": 121,
+    "hash": "dd18344c608da4a4",
     "file": "/audio/yale-calerie-c3-anti-aging.mp3",
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
