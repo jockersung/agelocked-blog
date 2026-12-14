@@ -8,6 +8,8 @@ category: '健檢站'
 slug: 'sleep-9h-brain-worklife'
 ctaType: 'soft'
 ctaBridge: '想先整理睡眠、夜間醒來和白天精神的變化？可以從 1 分鐘自評開始。這是生活訊號整理，不是睡眠疾病檢測。'
+audioReviewScript: 'ep06-narration.zh-Hant.txt'
+audioReviewBodyHash: '24f12875fb6a7660656a3643dc409a331e4540b7d9c526f3ff8d7726e9695ab5'
 ---
 
 週末難得睡到自然醒，九個小時過去，吃完午飯還是想睡。到了週一，坐在會議室才發現簡報翻了三頁，腦袋還停在第一頁。這時該問的不是「是不是睡太多」，而是：**我有睡夠嗎？夜裡睡得連續嗎？白天的睏倦有沒有影響生活？**

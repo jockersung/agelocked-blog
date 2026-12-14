@@ -8,6 +8,8 @@ category: '身材'
 slug: 'yale-calerie-c3-anti-aging'
 ctaType: 'soft'
 ctaBridge: '想先整理最近的睡眠、體力和腰圍變化？花 1 分鐘做自評。自評不量測內臟脂肪或發炎指標，也不做診斷。'
+audioReviewScript: 'ep09-narration.zh-Hant.txt'
+audioReviewBodyHash: '9ac1a99cafee552c6df1e31745aaaaed9d042d0a94917ee230927762db8a3dd6'
 ---
 
 健檢體重沒什麼變，褲腰卻一格比一格緊。午餐少吃幾口，到底只是少幾卡，還是身體裡真的有什麼跟著變？CALERIE 研究提供了一個比體重更細的觀察：兩年後，血液裡某個跟免疫反應有關的訊號變弱了。

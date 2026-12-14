@@ -36,7 +36,16 @@ function parseSource(file, raw) {
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   const fm = m ? m[1] : ''; const body = m ? m[2] : raw;
   const get = (k) => { const r = fm.match(new RegExp(`^${k}:\\s*["']?(.*?)["']?\\s*$`, 'm')); return r ? r[1] : ''; };
-  return { file, slug: get('slug'), title: get('title'), cta: get('ctaType') === 'hard' ? 'hard' : 'soft', body };
+  const title = get('title');
+  const cta = get('ctaType') === 'hard' ? 'hard' : 'soft';
+  const reviewName = get('audioReviewScript');
+  const reviewHash = createHash('sha256').update(title + '\n' + body.trim()).digest('hex');
+  // Use the reviewed narration only while the corresponding title and body match.
+  const reviewFile = /^[a-z0-9-]+\.zh-Hant\.txt$/.test(reviewName)
+    ? join(ROOT, 'docs/editorial-review', reviewName) : null;
+  const reviewed = reviewFile && get('audioReviewBodyHash') === reviewHash && existsSync(reviewFile)
+    ? readFileSync(reviewFile, 'utf8').replace(/\r/g, '').trim() : '';
+  return { file, slug: get('slug'), title, cta, body, reviewed };
 }
 const ARTICLES = walk(BLOG).map(parse).filter((a) => a.slug);
 const bySlug = new Map(ARTICLES.map((a) => [a.slug, a]));
@@ -50,6 +59,7 @@ const OUTRO = {
   hard: '好，今天就分享到這裡。如果你手上已經有健檢報告，歡迎到我的網站 age locked 點 com，填寫「掃描前資料表」，把你的數據整理起來，看看接下來九十天，最值得先調整的是哪一件事。今天提到的研究和參考文獻，也都整理在網站的文章裡。我是健康島島主 Jason，我們下次見！',
 };
 export function toScript(a) {
+  if (a.reviewed) return [a.reviewed];
   let t = a.body.replace(/\r/g, '');
   t = t.replace(/<!--[\s\S]*?-->/g, ''); // 圖片提示語與編輯註解不屬於朗讀內容
   t = t.split(/\n#{1,6}\s*(?:參考資料|參考文獻|學術文獻|References)/)[0];
