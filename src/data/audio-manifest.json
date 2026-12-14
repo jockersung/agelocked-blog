@@ -856,8 +856,8 @@
     "updated": "2026-12-14"
   },
   "yale-calerie-c3-anti-aging": {
-    "seconds": 93,
-    "hash": "79d877d2a44d7a3e",
+    "seconds": 121,
+    "hash": "dd18344c608da4a4",
     "file": "/audio/yale-calerie-c3-anti-aging.mp3",
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
