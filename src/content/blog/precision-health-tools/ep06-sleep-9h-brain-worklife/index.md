@@ -3,7 +3,7 @@ title: '睡很久還是累？研究怎麼看睡眠時間、睡眠品質與白天
 description: '九個小時不是傷腦門檻，七個小時也不是每個人的上限。分開看睡眠時間、夜間醒來和白天精神，才知道下一步該觀察什麼。'
 pubDate: 2026-12-12
 updatedDate: 2026-12-14
-heroImage: './review-cover.webp'
+heroImage: './ep06-cover-editorial.webp'
 category: '健檢站'
 slug: 'sleep-9h-brain-worklife'
 ctaType: 'soft'

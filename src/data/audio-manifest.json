@@ -862,5 +862,21 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-14"
+  },
+  "brain-overheat-omega3-executive-function": {
+    "seconds": 303,
+    "hash": "477dc8061d6db52f",
+    "file": "/audio/brain-overheat-omega3-executive-function.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-20"
+  },
+  "food-order-walk-10min-post-lunch-sleepiness": {
+    "seconds": 238,
+    "hash": "e2194dc7b1948a06",
+    "file": "/audio/food-order-walk-10min-post-lunch-sleepiness.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-21"
   }
 }

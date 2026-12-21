@@ -3,7 +3,7 @@ title: '少吃一點，變的不只體重：兩年後，血中一個發炎訊號
 description: 'CALERIE 兩年研究在人類血液中觀察到補體活化訊號 C3a 下降，總 C3 卻未顯著下降。內臟脂肪來源及阻斷實驗來自小鼠，不能解讀成關掉人體老化。'
 pubDate: 2026-12-12
 updatedDate: 2026-12-14
-heroImage: './review-cover.webp'
+heroImage: './ep09-cover-editorial.webp'
 category: '身材'
 slug: 'yale-calerie-c3-anti-aging'
 ctaType: 'soft'
