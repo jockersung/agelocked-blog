@@ -878,5 +878,45 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-21"
+  },
+  "metabolism-didnt-drop-missing-400kcal-neat": {
+    "seconds": 246,
+    "hash": "0d3b064302a61488",
+    "file": "/audio/metabolism-didnt-drop-missing-400kcal-neat.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-21"
+  },
+  "stanford-44-60-aging-cliff-nature-aging": {
+    "seconds": 204,
+    "hash": "3c28a617ab44a8b1",
+    "file": "/audio/stanford-44-60-aging-cliff-nature-aging.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-21"
+  },
+  "sofa-nap-insomnia-hormone-sleep-apnea": {
+    "seconds": 198,
+    "hash": "a076acf1bd78387d",
+    "file": "/audio/sofa-nap-insomnia-hormone-sleep-apnea.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-21"
+  },
+  "stress-grey-hair-reversal-elife": {
+    "seconds": 174,
+    "hash": "70ef9e68b85d403a",
+    "file": "/audio/stress-grey-hair-reversal-elife.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-21"
+  },
+  "triglycerides-200-sugar-alcohol-tg-hdl": {
+    "seconds": 329,
+    "hash": "f2295a72fadba953",
+    "file": "/audio/triglycerides-200-sugar-alcohol-tg-hdl.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-21"
   }
 }
