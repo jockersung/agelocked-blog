@@ -6,7 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 const title = '身體警報訊號評估清單';
-const description = '40 歲是一個分水嶺。花 1 分鐘，勾選過去 3 個月常出現的狀況，看看身材、臉蛋、性健康、禿頭白髮、心血管、睡眠與恢復，哪幾站正在亮燈。';
+const description = '過了 40 歲，體力、睡眠、身材和外表可能慢慢有些變化。花 1 分鐘，勾選過去 3 個月常出現的狀況，看看接下來可以先從哪些問題著手。';
 
 // 男性慢老六站版的身體警報訊號。性健康那一組只在瀏覽器裡計算，不放進傳到 LINE 的訊息（個資法特種個資）。
 const PARTS = [
@@ -318,7 +318,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
           <div class="header-brand">{BRAND_NAME} · 男性慢老</div>
           <h1 class="page-title">身體警報訊號<br><em>自我評估清單</em></h1>
           <p class="page-desc">
-            40 歲是一個分水嶺。健檢找的是已經發生的疾病，但身體在出狀況之前，常常先在外表、體力和日常感受上亮燈。花 1 分鐘，勾選過去 3 個月常出現的狀況，看看你的身體在六站裡，哪幾站正在亮燈。
+            過了 40 歲，你可能發現褲子越穿越緊、睡滿了還是累，運動後也比以前需要更久才能恢復。即使健檢報告沒有明顯異常，這些日常變化仍值得留意。花 1 分鐘，勾選過去 3 個月常出現的狀況，看看接下來可以先從哪些問題著手。
           </p>
         </div>
       </header>
@@ -355,7 +355,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
           <div id="resultBadge" class="result-badge">測量中</div>
           <div id="resultText" class="result-text">請勾選上方符合的狀況以顯示評估結果。</div>
           <div id="partInsight" class="part-insight" style="display:none;">
-            <div class="part-insight-label">◆ 你亮燈最多的一站</div>
+            <div class="part-insight-label">◆ 建議先留意的問題</div>
             <div id="partInsightText" class="part-insight-text"></div>
           </div>
 
@@ -424,7 +424,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
         if (score === 0) { insightBox.style.display = 'none'; bars.innerHTML = ''; return; }
         bars.innerHTML = stationCounts().map(x => `<span class="${x.n ? 'on' : ''}">${x.name}<b>${x.n}</b></span>`).join('');
         const top = topStation();
-        insightText.innerHTML = ST[top.st].text + `<br><a href="/knowledge/?cat=${ST[top.st].cat}">看「${top.name}」這一站的文章 →</a>`;
+        insightText.innerHTML = ST[top.st].text + `<br><a href="/knowledge/?cat=${ST[top.st].cat}">看「${top.name}」相關文章 →</a>`;
         insightBox.style.display = 'block';
       }
 
@@ -456,16 +456,16 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
 
         if (score <= 2) {
           resultBox.classList.add('green');
-          badge.textContent = '目前亮燈不多';
-          text.innerHTML = '你勾的狀況不多，身體大致還跟得上。這正是最適合開始記錄的時候：趁變化還小，先留下自己的起點數字，之後才比得出差別。';
+          badge.textContent = '勾選項目較少';
+          text.innerHTML = '你勾選的狀況不多。先記下這些變化和目前的生活習慣，之後比較起來會更清楚。如果有持續不適，仍建議就醫評估。';
         } else if (score <= 6) {
           resultBox.classList.add('orange');
-          badge.textContent = `有 ${lit} 站開始亮燈`;
-          text.innerHTML = '你的健檢報告可能還很漂亮，但外表、體力或日常感受已經在提醒你。這個階段最有效的，不是再多買一罐保健品，而是先弄清楚該從哪一站開始，把變化記錄下來。';
+          badge.textContent = `勾選涵蓋 ${lit} 個類別`;
+          text.innerHTML = '你勾選了幾項日常變化。先把最困擾你的問題和出現的時間記下來，看看哪些生活習慣可以調整、哪些需要帶著健檢資料請醫師評估。';
         } else {
           resultBox.classList.add('red');
-          badge.textContent = `${lit} 站同時亮燈`;
-          text.innerHTML = '你勾的狀況不少，好幾站同時在亮燈。不用一次處理全部：先挑你最在意的一站，把資料整理清楚，報告上有紅字或身體有明顯不適的，先找醫師評估。';
+          badge.textContent = `勾選涵蓋 ${lit} 個類別`;
+          text.innerHTML = '你勾選的狀況比較多。不必一次處理全部，先從最困擾你的問題著手。健檢有異常或身體有明顯不適時，請先找醫師評估。';
         }
         updatePartInsight(score);
       }
@@ -486,12 +486,12 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
         const count = groups.reduce((sum, group) => sum + group.answers.length, 0);
         let message = '【抗老研究室 身體警報評估結果】\n\nJason 你好，我想了解這份身體評估可以怎麼開始整理。';
         if (count) {
-          const status = count <= 2 ? '🟢 目前亮燈不多' : count <= 6 ? '🟡 有幾站開始亮燈' : '🔴 多站同時亮燈';
+          const status = count <= 2 ? '勾選項目較少' : count <= 6 ? '勾選了數項狀況' : '勾選項目較多';
           const top = [...groups].sort((a, b) =>
             b.answers.length / b.total - a.answers.length / a.total || b.answers.length - a.answers.length
           )[0];
           const lines = groups.map(group => group.name + '：' + group.answers.join('、')).join('\n');
-          message = `【抗老研究室 身體警報評估結果】\n\n我勾了 ${count} 項\n整體狀況：${status}\n亮燈最多：${top.name}\n\n▌我目前觀察到的變化：\n${lines}\n\n請幫我看，我現在最該先處理哪一站。`;
+          message = `【抗老研究室 身體警報評估結果】\n\n我勾了 ${count} 項\n勾選概況：${status}\n建議先留意：${top.name}\n\n▌我目前觀察到的變化：\n${lines}\n\n想請你幫我整理一下，我接下來可以先從哪些問題著手。`;
         }
         preview.textContent = message;
         copyStatus.textContent = '';
