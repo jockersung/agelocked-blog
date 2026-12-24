@@ -421,9 +421,3 @@
 
 # 舊站英文版前綴 /en/ → 去掉前綴再轉一次
 /en/* /:splat 301
-
-# 2026-12-24: Auto-rescue malformed trailing punctuation/text after /assessment/ or legacy /prescan/
-/prescan /assessment/ 301
-/prescan/ /assessment/ 301
-/prescan/* /assessment/ 301
-/assessment/* /assessment/ 301
