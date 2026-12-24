@@ -9,6 +9,17 @@ import Header from '../components/Header.astro';
   <head>
     <BaseHead title="找不到這一頁" description="這個網址已經不存在，可以從知識庫或健康島找到相關文章。" />
     <meta name="robots" content="noindex" />
+    <script is:inline>
+      // AGELOCKED_ASSESSMENT_RESCUE: instant redirect if trailing punctuation/CJK got glued to /assessment/ or /prescan/
+      (function () {
+        try {
+          var p = decodeURIComponent(window.location.pathname || '');
+          if (/^\/(assessment|prescan)(?:\/|[）\)，。！]|$)/i.test(p) && p !== '/assessment/') {
+            window.location.replace('/assessment/' + (window.location.search || ''));
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <Header />
