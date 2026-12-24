@@ -166,7 +166,7 @@ const SIGNALS = [
         <h2>三步，不用先準備任何資料</h2>
         <ol class="steps">
           <li>花 1 分鐘，勾選最近 3 個月常出現的狀況</li>
-          <li>看到哪幾站在亮燈，按一下用 LINE 傳給 Jason</li>
+          <li>看完自評結果，若想進一步了解，可以用 LINE 和 Jason 討論</li>
           <li>收到你的 90 天生活調整優先順序</li>
         </ol>
       </div>
@@ -181,7 +181,7 @@ const SIGNALS = [
     </section>
 
     <section class="cta-section">
-      <h2>先花 1 分鐘，看看身體哪裡在亮燈</h2>
+      <h2>花 1 分鐘，整理最近的身體變化</h2>
       <a href="/assessment/" class="btn-primary" data-cta="bottom">⚡ 開始 1 分鐘評估</a>
       <a href="/prescan/" class="text-link" data-cta="prescan-bottom">已經有健檢報告？直接整理數據 →</a>
     </section>
@@ -206,7 +206,7 @@ const SIGNALS = [
           var keys = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
           var href = keys.length ? '/assessment/?pre=' + keys.join(',') : '/assessment/';
           assessLinks.forEach(function (a) { a.setAttribute('href', href); });
-          heroCta.textContent = keys.length ? '⚡ 你勾了 ' + keys.length + ' 項，看看哪幾站在亮燈' : '⚡ 開始 1 分鐘評估';
+          heroCta.textContent = keys.length ? '⚡ 已勾選 ' + keys.length + ' 項，繼續完成自評' : '⚡ 開始 1 分鐘評估';
         }
         boxes.forEach(function (b) { b.addEventListener('change', update); });
         window.addEventListener('pageshow', update);
