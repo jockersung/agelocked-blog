@@ -425,6 +425,48 @@ const description = '資料越完整，當場討論越有方向。有的填、�
       }
       .btn-line.disabled + .btn-line-hint { display: block; }
 
+      /* Keep the mobile flow; cap gutters and use the available horizontal space. */
+      @media (min-width: 601px) {
+        main { max-width: 1200px; padding-inline: 0; }
+        .header-inner, .form-body { max-width: 1160px; }
+        .form-body { padding-inline: clamp(1.5rem, 3vw, 2.5rem); }
+        .header-inner { padding-inline: clamp(1.5rem, 3vw, 2.5rem); }
+        .page-header { padding-inline: 0; }
+        .page-desc { max-width: 780px; }
+        .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .field-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .field, .calc-field, .check-item { min-width: 0; overflow-wrap: anywhere; }
+        .input-unit input { padding-right: 4.5rem; }
+        .calc-inputs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+        .suppl-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+        .suppl-row input { min-width: 0; }
+      }
+
+      @media (min-width: 601px) and (max-width: 767px) {
+        .field-row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .calc-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .calc-btn { grid-column: 1 / -1; }
+      }
+
+      @media (min-width: 1024px) {
+        .change-groups {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.25rem;
+        }
+        .change-groups > .cg {
+          min-width: 0;
+          margin-bottom: 0;
+          padding: 1.1rem;
+          border: 1px solid var(--border);
+          border-radius: 2px;
+        }
+        .change-groups > .field { grid-column: 1 / -1; }
+        .change-groups .check-grid { grid-template-columns: minmax(0, 1fr); }
+        .section-body > .check-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+
       @media (max-width: 600px) {
         .field-row, .field-row-3 { grid-template-columns: 1fr; }
         .calc-inputs { grid-template-columns: 1fr 1fr; }
@@ -500,7 +542,7 @@ const description = '資料越完整，當場討論越有方向。有的填、�
               <div class="section-h">你最在意的變化（勾選有感覺的）</div>
             </div>
           </div>
-          <div class="section-body">
+          <div class="section-body change-groups">
             {CHANGES.map((g) => (
               <div class:list={['cg', { private: g.private }]}>
                 <div class="cg-h">{g.name}{g.private && <span class="cg-lock">只留在你的手機，不會傳出；見面時想談再談</span>}</div>
