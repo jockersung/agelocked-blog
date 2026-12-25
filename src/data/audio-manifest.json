@@ -918,5 +918,21 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-21"
+  },
+  "muscle-endocrine-broadcast-epdr1": {
+    "seconds": 365,
+    "hash": "2ac56fe9a68f0e44",
+    "file": "/audio/muscle-endocrine-broadcast-epdr1.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-26"
+  },
+  "il6-paradox-muscle-vs-fat": {
+    "seconds": 347,
+    "hash": "e0058f0610110413",
+    "file": "/audio/il6-paradox-muscle-vs-fat.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-26"
   }
 }
