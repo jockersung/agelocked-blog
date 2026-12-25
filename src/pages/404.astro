@@ -14,7 +14,7 @@ import Header from '../components/Header.astro';
       (function () {
         try {
           var p = decodeURIComponent(window.location.pathname || '');
-          if (/^\/(assessment|prescan)(?:\/|[）\)，。！]|$)/i.test(p) && p !== '/assessment/') {
+          if (/^\/(assessment|prescan)(?:\/|[）\)，。！]|$)/i.test(p) && p !== '/assessment/' && p !== '/prescan/' && p !== '/prescan') {
             window.location.replace('/assessment/' + (window.location.search || ''));
           }
         } catch (e) {}
