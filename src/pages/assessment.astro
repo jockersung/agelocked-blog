@@ -6,9 +6,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 const title = '身體警報訊號評估清單';
-const description = '過了 40 歲，體力、睡眠、身材和外表可能慢慢有些變化。花 1 分鐘，勾選過去 3 個月常出現的狀況，看看接下來可以先從哪些問題著手。';
+const description = '過了 40 歲，體力、睡眠、身材和外表可能慢慢有些變化。花 1 分鐘勾選近 3 個月的日常訊號，幫你做減法、排定最省力的調整順序。';
 
-// 男性慢老六站版的身體警報訊號。性健康那一組只在瀏覽器裡計算，不放進傳到 LINE 的訊息（個資法特種個資）。
+// 男性慢老六站版的身體警報訊號。
+// 性健康整組與「報告上有紅字還沒處理」只在瀏覽器本機計算，不放進傳到 LINE 的訊息。
 const PARTS = [
   { st: 'body', name: '身材', items: [
     ['腰圍悄悄變大', '吃的跟以前差不多，近一兩年褲子卻越穿越緊，肚子的肉越來越難減。'],
@@ -26,7 +27,7 @@ const PARTS = [
     ['白髮增加得很快', '一兩年內白髮明顯變多，比同齡朋友早。'] ] },
   { st: 'heart', name: '心血管', items: [
     ['爬樓梯會喘', '爬兩三層樓就喘，以前不會。'],
-    ['報告上有紅字還沒處理', '血脂、血糖或血壓被標示超出範圍，但一直沒有回診追蹤。'],
+    ['報告上有紅字還沒處理', '血脂、血糖或血壓被標示超出範圍，但一直沒有回診追蹤。', true],
     ['家人有心臟病或中風', '父母或兄弟姊妹有心臟病、中風，或很年輕就開始吃心血管的藥。'] ] },
   { st: 'checkup', name: '睡眠與恢復', items: [
     ['睡滿還是累', '週末就算補眠，週一早上起床身體依然很沉重。'],
@@ -59,16 +60,13 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
         --bg2:     #ffffff;
         --surface: #f0f3f7;
         --red:     #c0392b;
-        --red-p:   rgba(192,57,43,0.07);
         --green:   #1a7a50;
-        --green-p: rgba(26,122,80,0.07);
         --orange:  #b85c1a;
-        --orange-p:rgba(184,92,26,0.07);
       }
 
       * { box-sizing: border-box; }
 
-      /* ── HEADER 區塊樣式 ── */
+      /* ── HEADER ── */
       .page-header {
         background: var(--ink);
         padding: 4rem 6vw 3.5rem;
@@ -95,8 +93,8 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       }
       .page-title em { font-style: italic; color: #6de8df; }
       .page-desc {
-        font-size: 1.2rem; color: rgba(255,255,255,0.7);
-        font-weight: 300; line-height: 2; max-width: 580px; margin: 0 auto;
+        font-size: 1.18rem; color: rgba(255,255,255,0.75);
+        font-weight: 300; line-height: 1.95; max-width: 580px; margin: 0 auto;
       }
 
       /* ── FORM BODY ── */
@@ -105,7 +103,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       .quiz-section {
         background: var(--bg2);
         border: 1px solid var(--border);
-        border-radius: 2px; margin-bottom: 2rem;
+        border-radius: 2px; margin-bottom: 1.6rem;
         box-shadow: 0 10px 30px rgba(0,0,0,0.03);
       }
       
@@ -144,115 +142,44 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       .check-desc { font-size: 1.1rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
       .cat-lock { font-size: .95rem; color: var(--muted); font-weight: 300; margin: .4rem 0 0; }
       .st-bars { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: .4rem 0 1rem; }
-      /* 下面這些元素由 JavaScript 動態產生，要用 :global 才套得到樣式 */
       .st-bars :global(span) { font-size: .95rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: .25rem .7rem; display: inline-flex; gap: .4rem; align-items: center; }
       .st-bars :global(span b) { font-family: 'DM Mono', monospace; font-weight: 400; }
       .st-bars :global(span.on) { color: var(--ink); border-color: var(--teal); background: var(--teal-p); }
       .part-insight-text :global(strong) { color: #fff; font-weight: 500; }
       .part-insight-text :global(a) { color: #5fd3c8; font-weight: 500; }
-      .next-step-text a { color: #5fd3c8; font-weight: 500; }
-      .result-text :global(strong) { color: var(--ink); }
+      .result-text :global(strong) { color: var(--ink); font-weight: 500; }
 
-      /* ── RESULT BOX ── */
+      /* ── RESULT BOX (CONCISE) ── */
       .result-box {
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 2px; padding: 2.5rem; margin-bottom: 2rem;
+        border-radius: 2px; padding: 2.2rem 2rem; margin-bottom: 1.5rem;
         text-align: center; transition: all 0.3s;
       }
       .result-box.hidden { opacity: 0; transform: translateY(20px); pointer-events: none; display: none; }
-      .result-box.show { opacity: 1; transform: translateY(0); display: block; animation: fadeUp 0.5s ease; }
+      .result-box.show { opacity: 1; transform: translateY(0); display: block; animation: fadeUp 0.4s ease; }
       
       .score-display {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 3.5rem; 
-        font-weight: 300; color: var(--ink); margin-bottom: 0.5rem; line-height: 1;
+        font-size: 3.3rem; 
+        font-weight: 300; color: var(--ink); margin-bottom: 0.4rem; line-height: 1;
       }
-      .score-display span { font-size: 1.5rem; color: var(--muted); }
+      .score-display span { font-size: 1.45rem; color: var(--muted); }
       
       .result-badge {
         font-family: 'DM Mono', monospace;
-        font-size: 0.95rem; letter-spacing: 0.15em;
-        padding: 0.4rem 1rem; border-radius: 2px; display: inline-block; margin-bottom: 1.2rem;
+        font-size: 0.92rem; letter-spacing: 0.12em;
+        padding: 0.35rem 0.95rem; border-radius: 2px; display: inline-block; margin-bottom: 1rem;
       }
       .result-box.green .result-badge { background: rgba(26,122,80,0.15); color: var(--green); }
       .result-box.orange .result-badge { background: rgba(184,92,26,0.15); color: var(--orange); }
       .result-box.red .result-badge { background: rgba(192,57,43,0.12); color: var(--red); }
       
-      .result-text { font-size: 1.2rem; color: var(--body); font-weight: 300; line-height: 1.9; max-width: 540px; margin: 0 auto; }
-      .result-text strong { color: var(--ink); font-weight: 500; }
+      .result-text { font-size: 1.12rem; color: var(--body); font-weight: 300; line-height: 1.85; max-width: 580px; margin: 0 auto; }
 
-      /* ── SUBMIT SECTION ── */
-      .submit-section {
-        background: var(--ink);
-        border-radius: 2px; padding: 2.5rem 2rem; text-align: center;
-        position: relative; overflow: hidden;
-      }
-      .submit-section::before {
-        content: ''; position: absolute;
-        inset: 0; pointer-events: none;
-        background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(26,140,130,0.15) 0%, transparent 70%);
-      }
-      .submit-inner { position: relative; z-index: 1; }
-      .submit-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: #fff; margin-bottom: 0.8rem; }
-      .submit-sub { font-size: 1.1rem; color: rgba(255,255,255,0.7); font-weight: 300; line-height: 1.8; margin-bottom: 1.8rem; }
-      
-      .message-preview {
-        white-space: pre-wrap; overflow-wrap: anywhere; text-align: left;
-        padding: 1rem 1.25rem; margin: 0 0 1.2rem; border-radius: 4px;
-        background: var(--bg2); color: var(--ink); line-height: 1.75;
-        user-select: text;
-      }
-      .share-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.5rem; }
-      .share-links a, .share-links button {
-        display: inline-flex; align-items: center; min-height: 44px;
-        padding: .35rem 0; background: none; border: 0; cursor: pointer;
-        font: inherit; color: #a4e6de; text-decoration: underline; text-underline-offset: .2em;
-      }
-      .share-note { color: #c3cfd5; font-size: 1rem; line-height: 1.6; margin: 1rem 0 .25rem; }
-      .copy-status { color: #fff; margin: 0; }
-      .next-step-box {
-        margin-top: 1.8rem;
-        padding: 1.4rem 1.6rem;
-        background: var(--ink); border-radius: 2px;
-        border-left: 3px solid var(--gold);
-      }
-      .next-step-text {
-        font-size: 1.1rem; line-height: 1.9;
-        color: rgba(255,255,255,0.7);
-        font-weight: 300; margin: 0 0 1.1rem 0;
-      }
-      .next-step-text strong { color: #ffffff; font-weight: 500; }
-      .next-step-btn {
-        display: inline-block;
-        padding: 0.85rem 1.6rem;
-        background: var(--gold); color: #ffffff; text-decoration: none;
-        font-family: 'DM Mono', monospace; font-size: 1.05rem;
-        letter-spacing: 0.12em; border-radius: 2px;
-        transition: all 0.25s;
-      }
-      .next-step-btn:hover { background: #9a7848; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(184,147,90,0.3); }
-
-      .btn-line {
-        display: flex;
-        width: 100%;
-        align-items: center; justify-content: center; gap: 0.6rem;
-        padding: 1.1rem 2.2rem; border-radius: 2px;
-        background: #06C755; color: #092415; border: 0; cursor: pointer;
-        font-family: 'DM Mono', monospace; font-size: 1.05rem; letter-spacing: 0.15em;
-        text-transform: uppercase; transition: all 0.3s;
-      }
-      .btn-line:hover { background: #05a847; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(6,199,85,0.35); }
-      
-      @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(15px); }
-        to   { opacity: 1; transform: translateY(0); }
-      }
-
-      /* ── PART INSIGHT BLOCK ── */
       .part-insight {
-        margin-top: 1.6rem;
-        padding: 1.3rem 1.5rem;
+        margin-top: 1.3rem;
+        padding: 1.15rem 1.35rem;
         background: var(--ink);
         border-left: 3px solid var(--gold);
         border-radius: 2px;
@@ -260,17 +187,72 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       }
       .part-insight-label {
         font-family: 'DM Mono', monospace;
-        font-size: 0.8rem; letter-spacing: 0.25em;
+        font-size: 0.8rem; letter-spacing: 0.2em;
         color: var(--gold); text-transform: uppercase;
-        margin-bottom: 0.6rem;
+        margin-bottom: 0.45rem;
       }
       .part-insight-text {
-        font-size: 1.05rem; color: rgba(255,255,255,0.75);
-        font-weight: 300; line-height: 1.85;
+        font-size: 1.02rem; color: rgba(255,255,255,0.82);
+        font-weight: 300; line-height: 1.8;
       }
-      .part-insight-text strong { color: #ffffff; font-weight: 500; }
 
-      /* Larger screens use a capped gutter rather than shrinking inside a fixed-width form. */
+      /* ── SUBMIT SECTION (ULTRA-CLEAN 1-SCREEN) ── */
+      .submit-section {
+        background: var(--ink);
+        border-radius: 2px; padding: 2.2rem 1.8rem; text-align: center;
+        position: relative; overflow: hidden;
+      }
+      .submit-section::before {
+        content: ''; position: absolute;
+        inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse 55% 55% at 50% 50%, rgba(26,140,130,0.15) 0%, transparent 70%);
+      }
+      .submit-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+      .submit-title { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 400; color: #fff; margin: 0 0 0.6rem; line-height: 1.35; }
+      .submit-sub { font-size: 1.04rem; color: rgba(255,255,255,0.78); font-weight: 300; line-height: 1.75; margin: 0 0 1.2rem; }
+      .submit-sub strong { color: #ffffff; font-weight: 500; }
+
+      .message-preview {
+        white-space: pre-wrap; overflow-wrap: anywhere; text-align: left;
+        padding: 0.95rem 1.15rem; margin: 0 0 1.1rem; border-radius: 4px;
+        background: var(--bg2); color: var(--ink); line-height: 1.7;
+        font-size: 0.98rem;
+        user-select: text;
+      }
+      .btn-line {
+        display: flex;
+        width: 100%;
+        align-items: center; justify-content: center; gap: 0.6rem;
+        padding: 1.12rem 2rem; border-radius: 4px;
+        background: #06C755; color: #ffffff; border: 0; cursor: pointer;
+        font-family: inherit; font-size: 1.12rem; font-weight: 600; letter-spacing: 0.05em;
+        transition: all 0.2s;
+      }
+      .btn-line:hover { background: #05a847; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(6,199,85,0.35); }
+      .btn-line:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+      .share-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 1.5rem; margin-top: 0.65rem; }
+      .share-links a, .share-links button {
+        display: inline-flex; align-items: center; min-height: 40px;
+        padding: .25rem 0; background: none; border: 0; cursor: pointer;
+        font: inherit; font-size: 0.95rem; color: #a4e6de; text-decoration: underline; text-underline-offset: .2em;
+      }
+      .copy-status { color: #6de8df; margin: 0.2rem 0 0; font-size: 0.94rem; }
+
+      .disclaimer-box {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-top: 1.4rem;
+        text-align: center;
+        font-weight: 300;
+        line-height: 1.7;
+      }
+      
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(12px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
       @media (min-width: 601px) {
         main { max-width: 1200px; padding-inline: 0; }
         .form-body {
@@ -279,7 +261,6 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
           padding-inline: clamp(1.5rem, 3vw, 2.5rem);
         }
         .check-content { min-width: 0; overflow-wrap: anywhere; }
-        .message-preview, .btn-line { max-width: 760px; margin-inline: auto; }
       }
 
       @media (min-width: 1024px) {
@@ -305,7 +286,8 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
         .page-header { padding: 3rem 5vw 2.5rem; }
         .quiz-category { padding: 1.5rem; }
         .check-item { padding: 1rem; }
-        .result-box { padding: 1.5rem; }
+        .result-box { padding: 1.5rem 1.25rem; }
+        .submit-section { padding: 1.8rem 1.25rem; }
       }
     </style>
   </head>
@@ -318,7 +300,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
           <div class="header-brand">{BRAND_NAME} · 男性慢老</div>
           <h1 class="page-title">身體警報訊號<br><em>自我評估清單</em></h1>
           <p class="page-desc">
-            過了 40 歲，你可能發現褲子越穿越緊、睡滿了還是累，運動後也比以前需要更久才能恢復。即使健檢報告沒有明顯異常，這些日常變化仍值得留意。花 1 分鐘，勾選過去 3 個月常出現的狀況，看看接下來可以先從哪些問題著手。
+            過了 40 歲，你可能發現褲子越穿越緊、睡滿了還是累，或手錶每天幫你打分數，卻不知道下一步該從哪裡改起。花 1 分鐘勾選近 3 個月常出現的狀況，先找出最省力的一兩件事。
           </p>
         </div>
       </header>
@@ -334,9 +316,9 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
                 {p.private && <p class="cat-lock">🔒 這一組只在你的手機上計算，不會放進傳給我的訊息；見面時想談再談。</p>}
               </div>
               <div class="check-list">
-                {p.items.map(([t, d]) => (
+                {p.items.map(([t, d, itemPrivate]) => (
                   <label class="check-item">
-                    <input type="checkbox" name="alarm" value={t} data-shareable={p.private ? undefined : 'yes'} onchange="toggleActive(this)" />
+                    <input type="checkbox" name="alarm" value={t} data-shareable={(p.private || itemPrivate) ? undefined : 'yes'} onchange="toggleActive(this)" />
                     <div class="check-content">
                       <div class="check-title">{t}</div>
                       <div class="check-desc">{d}</div>
@@ -355,37 +337,35 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
           <div id="resultBadge" class="result-badge">測量中</div>
           <div id="resultText" class="result-text">請勾選上方符合的狀況以顯示評估結果。</div>
           <div id="partInsight" class="part-insight" style="display:none;">
-            <div class="part-insight-label">◆ 建議先留意的問題</div>
+            <div class="part-insight-label">◆ 建議先留意的方向</div>
             <div id="partInsightText" class="part-insight-text"></div>
           </div>
-
         </div>
 
         <div class="submit-section">
           <div class="submit-inner">
-            <h2 class="submit-title" id="previewTitle">給 Jason 的訊息預覽</h2>
-            <p class="submit-sub">性健康的勾選只留在這個頁面。你可以在 LINE 裡修改下方文字，按下傳送後 Jason 才會收到。</p>
+            <h2 class="submit-title" id="previewTitle">傳到 LINE，排定你的減法調整順序</h2>
+            <p class="submit-sub">
+              點下方按鈕會自動把結果帶進 LINE，按傳送就完成。<br>
+              若有戴<strong>智慧手錶</strong>或近期做過<strong>健檢</strong>，送出後直接截圖睡眠／HRV 或跟我說在意的項目，我幫你一起對照排順序。
+            </p>
             <p class="message-preview" id="messagePreview" aria-labelledby="previewTitle"></p>
-            <button type="button" class="btn-line" id="lineBtn" disabled>開啟 LINE，確認後送出</button>
-            <p class="share-note">如果 LINE 對話框是空的，可以複製上面的文字貼上。</p>
+            <button type="button" class="btn-line" id="lineBtn" disabled>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
+                <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+              </svg>
+              開啟 LINE，一鍵帶入送出
+            </button>
             <div class="share-links">
-              <button type="button" id="copyBtn" disabled>複製評估結果</button>
-              <a href="/sample/">看整理示例</a>
+              <button type="button" id="copyBtn" disabled>複製文字（備用）</button>
+              <a href="/sample/">看起點整理示例 →</a>
             </div>
             <p class="copy-status" id="copyStatus" role="status"></p>
           </div>
         </div>
 
-          <div id="nextStepBox" class="next-step-box" style="display:none;">
-            <p class="next-step-text">
-              這份清單是第一步，它顯示的是你自己觀察到的變化。<br>
-              下一步，把你手上的健檢報告、手錶紀錄放進來，我幫你做一份<strong>男性慢老起點整理</strong>：先記錄什麼、哪些問題帶給醫師。
-            </p>
-            <a href="/prescan/" class="next-step-btn">📊 下一步：填寫掃描前資料表</a>
-          </div>
-
-        <div style="font-size: 0.95rem; color: var(--muted); margin-top: 1.5rem; text-align: center; font-weight: 300;">
-          免責聲明：本表單為自我評估工具，不具備醫療診斷之功效。若有明確疾病請就醫。
+        <div class="disclaimer-box">
+          免責聲明：本表單與後續數據整理僅供日常作息管理與營養補給參考，非醫療診斷或處方建議；若有明顯健檢紅字或身體不適，請優先回診由醫師評估。
         </div>
 
       </div>
@@ -394,14 +374,14 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
     <Footer />
 
     <script is:inline>
-      // ── 六站各自的下一步（不做診斷；什麼情況看哪一科） ──
+      // ── 六站各自的下一步（精簡直白、合規分流） ──
       const ST = {
-        'body': { text: '你的訊號集中在<strong>身材</strong>：腰圍、體力和飲食。先每週同一天量一次腰圍，再把健檢報告上的血脂、血糖找出來，這兩樣是身材變化最常一起看的數字。', cat: 'body' },
-        'face': { text: '你的訊號集中在<strong>臉蛋</strong>：斑點和氣色。日曬和睡眠是最常見的兩個因素，出門前擦防曬，並在固定光線下拍一張不開美肌的照片當起點。如果有一塊斑短時間變大、顏色不均、會癢或流血，盡快看皮膚科。', cat: 'face' },
-        'sexual-health': { text: '你的訊號集中在<strong>性健康</strong>。先分清楚是太累、沒有慾望，還是勃起本身有變化；這類變化有時和血管、血糖、睡眠有關。反覆困擾，帶著紀錄找泌尿科醫師最直接。', cat: 'sexual-health' },
-        'hair': { text: '你的訊號集中在<strong>禿頭、白髮</strong>。先在固定位置、同一盞燈下拍頭頂和髮際線，也想想家人的掉髮狀況。頭髮變化慢，3 個月比一次才準；想了解處理方式，看皮膚科。', cat: 'hair' },
-        'heart': { text: '你的訊號集中在<strong>心血管</strong>。先用「722」量法量一週居家血壓（連續 7 天、早晚各一次、每次兩遍），帶著報告和家族史找家醫科或心臟內科。<br><strong>如果有胸痛、胸悶、呼吸困難，或突然單側無力、說話不清楚，請立即就醫。</strong>', cat: 'heart' },
-        'checkup': { text: '你的訊號集中在<strong>睡眠與恢復</strong>。睡不飽、下午沒電、恢復變慢，常常是壓力、睡眠和代謝一起造成的。先固定上床時間一週，手錶有睡眠或 HRV 紀錄的話，把近一個月的趨勢截圖留著。', cat: 'checkup' },
+        'body': { text: '你的訊號集中在<strong>身材</strong>。除了每週固定量一次腰圍，把外食進食順序和近一年的血脂、血糖數字一起看，最容易找出卡關點（紅字請先給醫師追蹤）。', cat: 'body' },
+        'face': { text: '你的訊號集中在<strong>臉蛋與氣色</strong>。日曬和睡眠深度是最常見的兩個關鍵，建議先出門擦防曬；若有斑塊短期變大、顏色不均或流血，請盡快看皮膚科。', cat: 'face' },
+        'sexual-health': { text: '你的訊號集中在<strong>性健康</strong>（僅本機計算，不帶入 LINE）。常與睡眠負荷、血管及血糖狀態有關；若反覆困擾，找泌尿科醫師評估最直接。', cat: 'sexual-health' },
+        'hair': { text: '你的訊號集中在<strong>禿頭、白髮</strong>。建議固定燈光拍頭頂與髮際線（3 個月比一次），並檢視睡眠壓力與外食缺口；想了解毛囊處理方式請看皮膚科。', cat: 'hair' },
+        'heart': { text: '你的訊號集中在<strong>心血管</strong>。建議先用「722」連量 7 天早晚血壓，帶著健檢報告找家醫科或心臟內科評估。<br><strong>⚠️ 若有胸痛、胸悶、呼吸困難或單側無力，請立即就醫。</strong>', cat: 'heart' },
+        'checkup': { text: '你的訊號集中在<strong>睡眠與恢復</strong>。代表白天消耗大於夜間恢復；若有戴手錶，把近一週睡眠或 HRV 趨勢跟作息放在一起看，最能抓出該先改哪件事。', cat: 'checkup' },
       };
 
       function stationCounts() {
@@ -429,15 +409,13 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       }
 
       function toggleActive(checkbox) {
-        const label = checkbox.closest('.check-item');
-        label.classList.toggle('active', checkbox.checked);
+        checkbox.closest('.check-item').classList.toggle('active', checkbox.checked);
         calculateScore();
       }
 
       function calculateScore() {
         const checkedBoxes = document.querySelectorAll('input[name="alarm"]:checked');
         const score = checkedBoxes.length;
-        const total = document.querySelectorAll('input[name="alarm"]').length;
         const resultBox = document.getElementById('resultBox');
         const badge = document.getElementById('resultBadge');
         const text = document.getElementById('resultText');
@@ -446,26 +424,24 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
 
         if (score === 0) {
           resultBox.className = 'result-box hidden';
-          document.getElementById('nextStepBox').style.display = 'none';
           updatePartInsight(0);
           return;
         }
         resultBox.className = 'result-box show';
-        document.getElementById('nextStepBox').style.display = 'block';
         const lit = stationCounts().filter(x => x.n > 0).length;
 
         if (score <= 2) {
           resultBox.classList.add('green');
-          badge.textContent = '勾選項目較少';
-          text.innerHTML = '你勾選的狀況不多。先記下這些變化和目前的生活習慣，之後比較起來會更清楚。如果有持續不適，仍建議就醫評估。';
+          badge.textContent = '目前訊號較少 · 尚有餘裕';
+          text.innerHTML = '你勾選的日常變化不多。先把這幾項感受和作息記下來當基準線；若有持續不適仍建議就醫評估。';
         } else if (score <= 6) {
           resultBox.classList.add('orange');
-          badge.textContent = `勾選涵蓋 ${lit} 個類別`;
-          text.innerHTML = '你勾選了幾項日常變化。先把最困擾你的問題和出現的時間記下來，看看哪些生活習慣可以調整、哪些需要帶著健檢資料請醫師評估。';
+          badge.textContent = `涵蓋 ${lit} 個面向 · 消耗大於恢復`;
+          text.innerHTML = '手錶每天幫你「記帳」，健檢則是年度「快照」——把這份體感跟你的手錶趨勢或健檢方向放在一起<strong>做減法</strong>，先挑最省力的 1～2 件事調整最有感。';
         } else {
           resultBox.classList.add('red');
-          badge.textContent = `勾選涵蓋 ${lit} 個類別`;
-          text.innerHTML = '你勾選的狀況比較多。不必一次處理全部，先從最困擾你的問題著手。健檢有異常或身體有明顯不適時，請先找醫師評估。';
+          badge.textContent = `涵蓋 ${lit} 個面向 · 多重透支提醒`;
+          text.innerHTML = '不必一次硬改十件事。先把體感、手錶恢復趨勢與作息擺在一起<strong>做減法、排順序</strong>，從最拖累恢復的 1～2 件事下手（明顯紅字或不適請先找醫師評估）。';
         }
         updatePartInsight(score);
       }
@@ -476,22 +452,20 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       const lineBtn = document.getElementById('lineBtn');
 
       function updateSharePreview() {
-        // 共用文字只讀取可分享題目。題數、排序和摘要都不使用本機的完整評分。
         const groups = [];
         for (const category of document.querySelectorAll('.quiz-category')) {
           const inputs = [...category.querySelectorAll('input[name="alarm"][data-shareable="yes"]')];
           const answers = inputs.filter(input => input.checked).map(input => input.value);
-          if (answers.length) groups.push({ name: category.dataset.name, answers, total: inputs.length });
+          if (answers.length) groups.push({ name: category.dataset.name, answers, total: Math.max(1, inputs.length) });
         }
         const count = groups.reduce((sum, group) => sum + group.answers.length, 0);
-        let message = '【抗老研究室 身體警報評估結果】\n\nJason 你好，我想了解這份身體評估可以怎麼開始整理。';
+        let message = '【抗老研究室 身體警報評估】\n\nJason 你好，我想把日常作息做減法，看看現階段可以先從哪一兩件事著手。';
         if (count) {
-          const status = count <= 2 ? '勾選項目較少' : count <= 6 ? '勾選了數項狀況' : '勾選項目較多';
           const top = [...groups].sort((a, b) =>
             b.answers.length / b.total - a.answers.length / a.total || b.answers.length - a.answers.length
           )[0];
           const lines = groups.map(group => group.name + '：' + group.answers.join('、')).join('\n');
-          message = `【抗老研究室 身體警報評估結果】\n\n我勾了 ${count} 項\n勾選概況：${status}\n建議先留意：${top.name}\n\n▌我目前觀察到的變化：\n${lines}\n\n想請你幫我整理一下，我接下來可以先從哪些問題著手。`;
+          message = `【抗老研究室 身體警報評估】\n\n我勾了 ${count} 項（最集中：${top.name}）\n${lines}\n\n想請你幫我排個減法順序，看看最省力可以先改哪一兩件事。`;
         }
         preview.textContent = message;
         copyStatus.textContent = '';
@@ -522,15 +496,15 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
           selection.removeAllRanges();
           selection.addRange(range);
           if (!document.execCommand('copy')) {
-            copyStatus.textContent = '請手動複製上方的預覽文字，再貼到 LINE。';
+            copyStatus.textContent = '請手動複製上方文字貼到 LINE。';
             return;
           }
         }
-        if (message === preview.textContent) copyStatus.textContent = '已複製，可以貼到 LINE。';
+        if (message === preview.textContent) copyStatus.textContent = '✓ 已複製，可貼到 LINE。';
         trackShare('result_copy');
       });
 
-      // 首頁勾選帶過來（/assessment/?pre=a,b,c；代號對照 index.astro 的 SIGNALS）
+      // 首頁勾選帶過來（/assessment/?pre=a,b,c）
       const PREFILL = { a: '下午續航力斷崖', b: '睡滿還是累', c: '報告上有紅字還沒處理' };
       const pre = new URLSearchParams(location.search).get('pre');
       if (pre) {
