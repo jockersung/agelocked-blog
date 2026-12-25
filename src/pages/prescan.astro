@@ -780,11 +780,11 @@ const description = '資料越完整，當場討論越有方向。有的填、�
           </div>
           <div class="section-body">
             <p style="font-size:1.05rem; color:var(--muted); font-weight:300; line-height:1.8; margin-bottom:1.4rem;">
-              包含維他命、魚油、益生菌、Nu Skin 產品等任何補充品。這能幫助我了解目前的營養配置狀況。
+              包含綜合維他命、魚油、B 群、鎂、益生菌或蛋白粉等任何日常補充品。這能幫助我了解目前的營養配置狀況。
             </p>
             <div id="supplList">
               <div class="suppl-row">
-                <input type="text" placeholder="產品名稱（例：LifePak、魚油）" />
+                <input type="text" placeholder="補充品名稱（例：綜合維他命、魚油、鎂）" />
                 <input type="text" class="suppl-qty" placeholder="每天幾顆" />
                 <button class="suppl-remove" onclick="removeSuppl(this)">✕</button>
               </div>
@@ -952,7 +952,7 @@ const description = '資料越完整，當場討論越有方向。有的填、�
         const row = document.createElement('div');
         row.className = 'suppl-row';
         row.innerHTML = `
-          <input type="text" placeholder="產品名稱（例：LifePak、魚油）" />
+          <input type="text" placeholder="補充品名稱（例：綜合維他命、魚油、鎂）" />
           <input type="text" class="suppl-qty" placeholder="每天幾顆" />
           <button class="suppl-remove" onclick="removeSuppl(this)">✕</button>
         `;
