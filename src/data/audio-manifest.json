@@ -934,5 +934,13 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-26"
+  },
+  "tirzepatide-infection-muscle-rebound": {
+    "seconds": 391,
+    "hash": "aa87cd7c08051e52",
+    "file": "/audio/tirzepatide-infection-muscle-rebound.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-26"
   }
 }
