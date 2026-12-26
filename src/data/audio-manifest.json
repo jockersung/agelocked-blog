@@ -942,5 +942,13 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-26"
+  },
+  "ep21-crash-diet-protein-loss": {
+    "seconds": 345,
+    "hash": "e202ac05375601e2",
+    "file": "/audio/ep21-crash-diet-protein-loss.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-26"
   }
 }
