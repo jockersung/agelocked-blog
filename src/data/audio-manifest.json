@@ -990,5 +990,13 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-27"
+  },
+  "怕傷膝蓋不敢舉重-輕重量也能保肌": {
+    "seconds": 331,
+    "hash": "7329e5a894b39973",
+    "file": "/audio/ep27-bfr-joint-friendly-training.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-27"
   }
 }
