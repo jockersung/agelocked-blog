@@ -832,12 +832,12 @@
     "updated": "2026-12-03"
   },
   "sleep-9h-brain-worklife": {
-    "seconds": 109,
-    "hash": "6057550586fe0bf0",
+    "seconds": 232,
+    "hash": "f1caf6f47365b011",
     "file": "/audio/sleep-9h-brain-worklife.mp3",
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
-    "updated": "2026-12-14"
+    "updated": "2026-12-27"
   },
   "alcohol-steals-rem-sleep": {
     "seconds": 140,
@@ -856,12 +856,12 @@
     "updated": "2026-12-14"
   },
   "yale-calerie-c3-anti-aging": {
-    "seconds": 121,
-    "hash": "dd18344c608da4a4",
+    "seconds": 246,
+    "hash": "7f81496eae24dd7f",
     "file": "/audio/yale-calerie-c3-anti-aging.mp3",
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
-    "updated": "2026-12-14"
+    "updated": "2026-12-27"
   },
   "brain-overheat-omega3-executive-function": {
     "seconds": 303,
