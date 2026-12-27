@@ -18,7 +18,6 @@ heroImage: ./ep17-cover-editorial.jpg
 
 其實肥肉往往只是替死鬼。真正讓台灣男人血油飆高的頭號元兇，常常是你手上的白麵包、微糖手搖飲，還有宵夜那兩杯啤酒。
 
-
 ![三酸甘油酯飆破 200 以為是肥肉吃太多？錯！元兇是「麵包、手搖飲跟宵夜小酌」](./ep17-inline-watercolor.jpg)
 
 ## 1. 為什麼不吃肥肉，血油還是降不下來？
@@ -43,8 +42,6 @@ heroImage: ./ep17-cover-editorial.jpg
 ---
 
 ## NIH PubMed 實證圖卡
-
-![NIH PubMed 實證圖卡 PMID 39062066](./pubmed_39062066.png)
 
 ## 參考文獻
 - *Biomedicines* (2024) — The Triglyceride/HDL Ratio as a Surrogate Biomarker for Insulin Resistance. [`PMID: 39062066`](https://pubmed.ncbi.nlm.nih.gov/39062066/)

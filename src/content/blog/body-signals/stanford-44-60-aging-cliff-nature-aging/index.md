@@ -30,7 +30,6 @@ tags: ["44歲衰老", "Nature Aging", "史丹佛研究", "抗老研究室"]
 
 明明 30 多歲熬夜加班隔天就滿血復活，怎麼一過 40 歲，法令紋、腰圍跟宿醉感好像突然一次報到？
 
-
 ![不是你的錯覺！史丹佛證實人不是慢慢老，44 歲會突然「斷崖式變老」](./ep14-inline-watercolor.jpg)
 
 ## 一、史丹佛 *Nature Aging* (2024)：衰老更像「下樓梯」
@@ -66,7 +65,4 @@ tags: ["44歲衰老", "Nature Aging", "史丹佛研究", "抗老研究室"]
 [立即開始 1 分鐘免費自我評估 →](https://agelocked.com/assessment/?utm_source=blog&utm_medium=article&utm_campaign=EP14)
 
 ## NIH PubMed 實證圖卡
-
-![NIH PubMed 實證圖卡 PMID 39143318](./pubmed_39143318.png)
-
 

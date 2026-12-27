@@ -31,10 +31,6 @@ heroImage: ./ep12-cover-editorial.jpg
 | ***Diabetes, Obesity and Metabolism*** (2019) | `30101510` | 15 名糖尿病前期成人隨機交叉試驗 | 先吃蔬菜與蛋白質再吃碳水，飯後血糖上升峰值降低 **>40%**，曲線面積降低 **38.8%** | 屬小樣本概念驗證試驗，提供行為策略參考 |
 | ***Sports Medicine*** (2022) | `35147898` | 系統性回顧與統合分析（7 項血糖、4 項胰島素 RCT） | 用短時間、低強度的輕鬆散步打斷久坐，顯著優於全程久坐 | 聚焦短期飯後指標，不取代既有醫療處置 |
 
-![Diabetes Obesity and Metabolism 2019 PMID 30101510 實證圖卡](./pubmed_card_30101510.png)
-
-![Sports Medicine 2022 PMID 35147898 實證圖卡](./pubmed_card_35147898.png)
-
 ## 台灣外食族今天就能照抄的 3 個做法
 
 ![菜肉飯順序與飯後公園散步 10 分鐘](./ep12-inline-watercolor.jpg)

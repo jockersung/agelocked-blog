@@ -30,7 +30,6 @@ tags: ["基礎代謝", "NEAT", "久坐", "40歲減脂", "抗老研究室"]
 
 但如果你真的翻開頂級期刊，會發現這個說法其實是個流傳了幾十年的大誤會。
 
-
 ![既然基礎代謝沒變慢，為什麼你 40 歲連呼吸都胖？消失的是那 400 大卡](./ep13-inline-watercolor.jpg)
 
 ## 一、*Science* (2021)：20 到 60 歲，你的基礎代謝根本沒掉
@@ -85,10 +84,4 @@ NEAT 指的不是特地換衣服去健身房運動一小時，而是你一天當
 [立即開始 1 分鐘免費自我評估 →](https://agelocked.com/assessment/?utm_source=blog&utm_medium=article&utm_campaign=EP13)
 
 ## NIH PubMed 實證圖卡
-
-![NIH PubMed 實證圖卡 PMID 34385400](./pubmed_34385400.png)
-
-
-![NIH PubMed 實證圖卡 PMID 15681386](./pubmed_15681386.png)
-
 

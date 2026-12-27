@@ -18,7 +18,6 @@ heroImage: ./ep16-cover-editorial.jpg
 
 但這真的是不可逆的單行道嗎？今天我們用 2 篇頂刊研究，把**真人觀察**與**動物實驗**嚴格分開，誠實拆解壓力與白髮之間的關係。
 
-
 ![白頭髮長出來就回不去了？真人單根頭髮追蹤證實：壓力關掉後，早期灰白髮有機會變黑](./ep16-inline-watercolor.jpg)
 
 ## 1. 真人證據：*eLife* (2021) 單根頭髮色素圖譜追蹤
@@ -49,11 +48,6 @@ heroImage: ./ep16-cover-editorial.jpg
 ---
 
 ## NIH PubMed 實證圖卡
-
-![NIH PubMed 實證圖卡 PMID 34155974](./pubmed_34155974.png)
-
-
-![NIH PubMed 實證圖卡 PMID 31969699](./pubmed_31969699.png)
 
 ## 參考文獻
 - *eLife* (2021) — Quantitative mapping of human hair greying and reversal in relation to life stress. [`PMID: 34155974`](https://pubmed.ncbi.nlm.nih.gov/34155974/)
