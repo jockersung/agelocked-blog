@@ -1014,5 +1014,13 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-27"
+  },
+  "精胺酸什麼時候吃-改搭瓜胺酸差在哪": {
+    "seconds": 268,
+    "hash": "615dd4b8fd191a60",
+    "file": "/audio/ep30-arginine-timing-citrulline.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-27"
   }
 }
