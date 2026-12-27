@@ -1006,5 +1006,13 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-27"
+  },
+  "精胺酸瑪卡鋅到底差在哪-一張表對號入座": {
+    "seconds": 309,
+    "hash": "b90f3738277b6598",
+    "file": "/audio/ep29-arginine-maca-zinc-guide.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-27"
   }
 }
