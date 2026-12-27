@@ -982,5 +982,13 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-27"
+  },
+  "早上血壓飆高-臥室溫度與睡眠": {
+    "seconds": 328,
+    "hash": "f086876f49db5137",
+    "file": "/audio/ep26-winter-room-temp-morning-bp.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-27"
   }
 }
