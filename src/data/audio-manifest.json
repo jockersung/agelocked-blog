@@ -1022,5 +1022,13 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-27"
+  },
+  "黑紅黃瑪卡差在哪-真的拉高睪固酮嗎": {
+    "seconds": 260,
+    "hash": "3de92518ad1578ab",
+    "file": "/audio/ep31-maca-colors-testosterone.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-27"
   }
 }
