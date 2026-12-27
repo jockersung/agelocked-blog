@@ -998,5 +998,13 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-27"
+  },
+  "辦事前到底吃什麼-先避開3個地雷": {
+    "seconds": 293,
+    "hash": "0c9646c7b6f0b04e",
+    "file": "/audio/ep28-before-intimacy-3-traps.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-27"
   }
 }
