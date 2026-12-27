@@ -45,3 +45,9 @@ audioReviewBodyHash: '24f12875fb6a7660656a3643dc409a331e4540b7d9c526f3ff8d7726e9
 - Sabia S, et al. [Association of sleep duration at age 50, 60, and 70 years with risk of multimorbidity in the UK](https://doi.org/10.1371/journal.pmed.1004109). *PLOS Medicine*. 2022;19:e1004109。
 - Svensson AK, et al. [Association of sleep duration with all- and major-cause mortality among adults in Japan, China, Singapore, and Korea](https://pmc.ncbi.nlm.nih.gov/articles/PMC8417759/). *JAMA Network Open*. 2021;4:e2122837。
 - CDC. [About Sleep](https://www.cdc.gov/sleep/about/index.html)。
+
+
+![40 歲後睡眠呈現 U 型曲線](./fig-01-sleep-u-curve.webp)
+
+
+![40 歲後守住 7 小時黃金睡眠的 3 個原則](./fig-02-sleep-7h-checklist.webp)

@@ -43,3 +43,9 @@ audioReviewBodyHash: '9ac1a99cafee552c6df1e31745aaaaed9d042d0a94917ee230927762db
 ### 參考文獻
 
 - Mishra M, Kim HH, Youm YH, et al. [Exoproteome of calorie-restricted humans identifies complement deactivation as an immunometabolic checkpoint reducing inflammaging](https://pubmed.ncbi.nlm.nih.gov/41974968/). *Nature Aging*. 2026;6:1064–1078. DOI: 10.1038/s43587-026-01107-0。
+
+
+![溫和少吃 11–14% vs 極端斷食](./fig-01-calerie-c3.webp)
+
+
+![每天少吃 12% 不餓肚子的 3 個落地做法](./fig-02-minus12-plan.webp)
