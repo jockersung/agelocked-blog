@@ -3,11 +3,13 @@ title: "從不下廚的男人翻身機會來了！日本萬人追蹤發現每週
 description: "解析 Journal of epidemiology and community health 2026 日本 JAGES 萬人世代研究、Psychological science 2014 Synapse Project 與 JAMA neurology 2023 超加工食品研究：為什麼新手下廚反而是大腦最划算的免費重訓？"
 category: "心血管"
 folder: "intervention-optimization"
-pubDate: "2027-01-07"
-coverImage: "./ep22-cover-editorial.jpg"
+pubDate: '2027-01-07'
+heroImage: ./ep22-cover-editorial.jpg
 audio: "ep22-home-cooking-dementia-risk.mp3"
 tags: ["自己下廚", "失智預防", "大腦保健", "超加工食品", "40歲男人", "認知退化"]
-cta_type: "soft"
+ctaType: soft
+series: 40歲身體訊號實證
+series_order: 22
 ---
 
 每次被家人催進廚房幫忙，你是不是都回同一句：「我不會煮啦，煮出來難吃誰要吃？」

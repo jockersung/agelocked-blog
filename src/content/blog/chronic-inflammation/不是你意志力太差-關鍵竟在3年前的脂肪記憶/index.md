@@ -3,11 +3,13 @@ title: "不是你意志力太差！瘦下來還是超容易復胖，關鍵竟在
 description: "解析 Nature metabolism 2026 杜克大學「脂肪代謝記憶」觀點綜述、Nature 2024 脂肪表觀遺傳記憶研究與 The New England journal of medicine 2005 DCCT/EDIC 17 年追蹤：為什麼減重不能只靠短期衝刺。"
 category: "身材"
 folder: "chronic-inflammation"
-pubDate: "2026-12-27"
-coverImage: "./ep24-cover-editorial.jpg"
+pubDate: '2027-01-09'
+heroImage: ./ep24-cover-editorial.jpg
 audio: "ep24-adipose-metabolic-memory.mp3"
 tags: ["脂肪記憶", "代謝記憶", "復胖", "GLP-1停藥", "40歲瘦肚子", "DCCT"]
-cta_type: "soft"
+ctaType: soft
+series: 40歲身體訊號實證
+series_order: 24
 ---
 
 每次咬牙瘦了幾公斤，才稍微放鬆兩個月，褲頭又像彈簧一樣繃回來——我們總習慣怪自己「意志力太差、管不住嘴」。

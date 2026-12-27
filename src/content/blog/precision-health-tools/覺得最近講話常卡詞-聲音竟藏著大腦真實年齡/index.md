@@ -3,11 +3,13 @@ title: "覺得最近講話常卡詞？近 3,000 人研究發現：聲音竟藏�
 description: "解析 Science advances 2026 跨國聲音時鐘研究（n=2,928）、eLife 2022 DunedinPACE 老化速度指標與 Aging 2016 表觀遺傳年齡統合分析：為什麼聲音的節奏與停頓能反映大腦年齡與壓力痕跡。"
 category: "臉蛋"
 folder: "precision-health-tools"
-pubDate: "2027-01-08"
-coverImage: "./ep23-cover-editorial.jpg"
+pubDate: '2027-01-08'
+heroImage: ./ep23-cover-editorial.jpg
 audio: "ep23-voice-clock-brain-aging.mp3"
 tags: ["聲音時鐘", "生理年齡", "表觀遺傳時鐘", "大腦老化", "開會忘詞", "40歲壓力"]
-cta_type: "soft"
+ctaType: soft
+series: 40歲身體訊號實證
+series_order: 23
 ---
 
 開會講到一半，明明很熟的名詞卻突然卡在嘴邊，變成一直講「那個、那個」——我們總安慰自己：「大概只是昨天沒睡飽吧。」

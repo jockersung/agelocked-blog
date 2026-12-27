@@ -943,7 +943,7 @@
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-26"
   },
-  "ep21-crash-diet-protein-loss": {
+  "一天只吃一餐瘦超快-蛋白流失多2倍": {
     "seconds": 345,
     "hash": "e202ac05375601e2",
     "file": "/audio/ep21-crash-diet-protein-loss.mp3",
@@ -951,20 +951,36 @@
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-26"
   },
-  "ep22-home-cooking-dementia-risk.mp3": {
+  "從不下廚的男人翻身機會來了-每週煮1次失智風險低67": {
     "seconds": 323,
-    "hash": "ed0a7b91f21c14f7"
+    "hash": "ed0a7b91f21c14f7",
+    "file": "/audio/ep22-home-cooking-dementia-risk.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-27"
   },
-  "ep23-voice-clock-brain-aging.mp3": {
+  "覺得最近講話常卡詞-聲音竟藏著大腦真實年齡": {
     "seconds": 327,
-    "hash": "59c3717e040279ea"
+    "hash": "59c3717e040279ea",
+    "file": "/audio/ep23-voice-clock-brain-aging.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-27"
   },
-  "ep24-adipose-metabolic-memory.mp3": {
+  "不是你意志力太差-關鍵竟在3年前的脂肪記憶": {
     "seconds": 337,
-    "hash": "953e22945f821e1b"
+    "hash": "953e22945f821e1b",
+    "file": "/audio/ep24-adipose-metabolic-memory.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-27"
   },
-  "ep25-subjective-vs-objective-sleep.mp3": {
+  "自覺睡得超香-手錶卻說你睡超碎": {
     "seconds": 324,
-    "hash": "807ad24c55cb5f25"
+    "hash": "807ad24c55cb5f25",
+    "file": "/audio/ep25-subjective-vs-objective-sleep.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-27"
   }
 }

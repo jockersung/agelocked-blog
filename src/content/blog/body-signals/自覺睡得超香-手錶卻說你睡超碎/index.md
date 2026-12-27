@@ -3,11 +3,13 @@ title: "自覺睡得超香，手錶卻說你睡超碎？追蹤 35 年研究揭�
 description: "解析 JAMA network open 2026 美國 CARDIA 35 年追蹤（n=1,266）與 Journal of sleep research 2016 Rotterdam Study（n=439）：為什麼主觀感覺睡得不錯，手腕活動監測器卻常抓出睡眠碎片化與清醒時間。"
 category: "性健康"
 folder: "body-signals"
-pubDate: "2026-12-27"
-coverImage: "./ep25-cover-editorial.jpg"
+pubDate: '2027-01-10'
+heroImage: ./ep25-cover-editorial.jpg
 audio: "ep25-subjective-vs-objective-sleep.mp3"
 tags: ["睡眠品質", "假好睡", "Apple Watch睡眠", "睡眠碎片化", "穿戴裝置", "40歲疲勞"]
-cta_type: "soft"
+ctaType: soft
+series: 40歲身體訊號實證
+series_order: 25
 ---
 
 早上鬧鐘響起，你心裡覺得昨天明明躺了快 8 小時、好像一覺到天亮——結果低頭打開手錶，上面卻顯示你整晚翻來覆去、睡得超碎。

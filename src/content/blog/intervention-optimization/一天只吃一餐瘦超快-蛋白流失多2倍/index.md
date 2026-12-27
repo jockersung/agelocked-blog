@@ -3,11 +3,13 @@ title: "一天只吃一餐瘦超快？住院實測：蛋白質流失比例直接
 description: "解析 Clinical Nutrition 2026 住院控制膳食試驗、The FASEB Journal 2018 肌肉合成實驗與 The Lancet Diabetes & Endocrinology 2014 三年追蹤：快速減重真正該怕的不是復胖更快，而是早期多 2 倍的蛋白質流失。"
 category: "身材"
 folder: "intervention-optimization"
-pubDate: "2026-12-26"
-coverImage: "./ep21-cover-editorial.jpg"
+pubDate: '2027-01-06'
+heroImage: ./ep21-cover-editorial.jpg
 audio: "ep21-crash-diet-protein-loss.mp3"
 tags: ["一天一餐", "極端節食", "減脂保肌", "蛋白質流失", "40歲減重", "阻力訓練"]
-cta_type: "soft"
+ctaType: soft
+series: 40歲身體訊號實證
+series_order: 21
 ---
 
 很多 40 歲男生想消肚子，第一招往往就是「狠一點」——乾脆一天只吃一餐，或把熱量壓到極低。前兩週看著體重計往下掉，心裡確實很有成就感，但很快就會發現：**褲頭好像鬆了，整個人卻越瘦越沒力。**
