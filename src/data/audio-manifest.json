@@ -416,12 +416,12 @@
     "updated": "2026-10-24"
   },
   "maca-arginine-vs-ageloc-r2": {
-    "seconds": 516,
-    "hash": "ae17816defb62d51",
+    "seconds": 640,
+    "hash": "6026b484b834c842",
     "file": "/audio/maca-arginine-vs-ageloc-r2.mp3",
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
-    "updated": "2026-10-24"
+    "updated": "2026-12-27"
   },
   "hearing-loss-supplement-strategy": {
     "seconds": 720,
