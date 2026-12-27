@@ -36,6 +36,8 @@ series_order: 21
 
 ---
 
+![減脂期守住蛋白質與肌力的日常節奏](./ep21-inline-watercolor.jpg)
+
 ## 二、肌肉為什麼會掉？主因不是「分解爆表」
 
 2018 年刊登在 *The FASEB Journal* 的人體對照實驗（`n = 24` 位成年男性，平均 `22` 歲），讓受試者連續 `10` 天減少 `40%` 熱量，分為低蛋白（`1.2 g/kg/d`）與高蛋白（`2.4 g/kg/d`），並讓**只有一條腿**進行阻力訓練。
@@ -75,11 +77,6 @@ series_order: 21
 👉 [立即進行 1 分鐘身體警報自我評估](https://agelocked.com/assessment/?utm_source=blog&utm_medium=article&utm_campaign=EP21)
 
 ---
-
-### 視覺製作備註（Gate 2 確認用，非正文）
-- **官網水彩封面圖（`ep21-cover-editorial.jpg`，`16:9`）**：暖米白紙紋背景 `#F7F3EB`＋日系溫潤水彩手繪插畫風，上方留白置中深青綠 `#1F4E4B` 大標「一天只吃一餐瘦超快？先保住肌肉」，下方為 40 歲台灣男性面對簡單均衡餐盤（蛋、豆腐、青菜）與體重計思考的柔和插畫。
-- **官網水彩內文圖（`ep21-inline-watercolor.jpg`）**：同色系水彩插畫呈現「工地補貨卡車 vs 溫和減重」比喻，避免雜字。
-- **官網專屬導讀音檔**：Gate 2 放行後另行撰寫 `5–8 分鐘` 獨立 `script_article_web.txt` → 合成 `ep21-crash-diet-protein-loss.mp3` 並同步註冊 `src/data/audio-manifest.json`。
 
 ### 參考文獻
 1. Siervo M, Faber P, Johnstone AM. *Rate and extent of weight loss determine the severity and adaptation of nitrogen loss in men with obesity: A controlled residential study of fasting, very-low- and low-calorie diets.* **Clinical nutrition**. 2026 Dec; 67: 106856. PMID: `43103334` | DOI: `10.1016/j.clnu.2026.106856`
