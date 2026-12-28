@@ -1030,5 +1030,29 @@
     "model": "gemini-3.8-flash-tts",
     "voice": "voice_agrq78i96bfl",
     "updated": "2026-12-27"
+  },
+  "表層補燃料-vs-打底修發電機": {
+    "seconds": 299,
+    "hash": "55c4159a50802a9c",
+    "file": "/audio/ep32-mitochondria-day-night.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-28"
+  },
+  "精胺酸不能跟什麼一起吃-三大禁忌與微血管警報": {
+    "seconds": 298,
+    "hash": "6917df98875d9925",
+    "file": "/audio/ep33-arginine-contraindications-microvascular.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-28"
+  },
+  "吃補品沒差要打低能量震波嗎-考科藍實證三條路": {
+    "seconds": 261,
+    "hash": "39b88b08cc79066c",
+    "file": "/audio/ep34-cochrane-lieswt-three-paths.mp3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "voice_agrq78i96bfl",
+    "updated": "2026-12-28"
   }
 }
