@@ -1,7 +1,7 @@
 ---
 title: "吃了瑪卡＋精胺酸還是沒感覺？拆解「表層補燃料 vs 打底修發電機」"
 description: "為什麼 40+ 男生吃了市售鐵三角還是下午腦霧？整理 PNAS、Nature Reviews Molecular Cell Biology、Nature Medicine 等 5 份實證，拆解粒線體下滑、夜間自噬與日夜分工的科學邏輯。"
-category: "活力與代謝"
+category: "性健康"
 folder: "body-signals"
 pubDate: '2027-01-17'
 heroImage: ./ep32-cover-editorial.jpg

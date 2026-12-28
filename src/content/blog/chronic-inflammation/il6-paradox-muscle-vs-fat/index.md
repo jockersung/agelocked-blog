@@ -2,7 +2,7 @@
 title: "抽血看到它飆高會緊張，同一個發炎指標從肌肉出來卻是滅火器？揭開「IL-6 悖論」的 3 個開關！"
 description: "拆解 IL-6 悖論：為什麼內臟脂肪釋放的 IL-6 是慢性發炎助燃劑，運動時骨骼肌釋放的 IL-6 卻能壓制 TNF-alpha、消除內臟脂肪？含 6 篇 PubMed 核實文獻。"
 pubDate: '2027-01-04'
-category: 慢性發炎
+category: 身材
 product: false
 featured: false
 ctaType: soft
