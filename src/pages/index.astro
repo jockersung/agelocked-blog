@@ -10,13 +10,13 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 // 數字人介紹影片：把 9:16 的 mp4 放到 public/home/ 後填上路徑（例如 '/home/jason-intro.mp4'）。
 // 留空時顯示 Jason 照片。
-const HERO_VIDEO = '/home/jason-intro.mp4?v=2';
-const HERO_POSTER = '/home/jason-intro.webp?v=2';
+const HERO_VIDEO = '/home/jason-intro.mp4?v=3';
+const HERO_POSTER = '/home/jason-intro.webp?v=3';
 
 // 首頁勾選 → 帶進評估頁（assessment.astro 的 PREFILL 對照同一組代號）
 const SIGNALS = [
-  { key: 'a', text: '睡滿 8 小時，下午還是腦霧' },
-  { key: 'b', text: '保健品換了好幾輪，還是累' },
+  { key: 'a', text: '睡滿 8 小時，下午還是靠咖啡或雞精撐' },
+  { key: 'b', text: '聽過 B 群、C、魚油、瑪卡，但不知道怎麼補' },
   { key: 'c', text: '體檢有紅字，不知道從哪裡改' },
 ];
 ---
@@ -116,8 +116,8 @@ const SIGNALS = [
     <section class="hero">
       <div class="wrap hero-inner">
         <div>
-          <span class="hero-label">給 35–50 歲、開始覺得電力見底的男性</span>
-          <h1 class="hero-title">睡滿還是累？<span>先找出身體最該先處理的那一件事</span></h1>
+          <span class="hero-label">給 35–50 歲、累了只會灌咖啡或喝雞精的男性</span>
+          <h1 class="hero-title">別再只靠咖啡、雞精硬撐<span>1 分鐘找出該先補的缺口</span></h1>
 
           <p class="hero-q" id="signalsQ">你最近 3 個月有這些狀況嗎？</p>
           <ul class="signals" aria-labelledby="signalsQ">
@@ -153,7 +153,7 @@ const SIGNALS = [
           <ol>
             <li><b>P1 優先</b>夜間睡眠與 HRV 恢復</li>
             <li><b>P2 觀察</b>TG / HDL 與空腹血糖趨勢</li>
-            <li><b>P3 暫緩</b>重複堆疊的單一維他命</li>
+            <li><b>P3 暫緩</b>憑感覺單買 B 群、C 或瑪卡東拼西湊</li>
           </ol>
         </div>
         <a href="/sample/" class="sample-link">看完整起點整理示例 →</a>
@@ -174,8 +174,8 @@ const SIGNALS = [
 
     <section class="block alt">
       <div class="wrap">
-        <span class="block-label">為什麼不是多吃保健品</span>
-        <p>累、腦霧、紅字常常不是三個問題，而是同一個源頭。一個症狀配一顆保健品，花了錢也排不出順序。一般 AI 會一次丟給你 10 個標準答案；這裡只幫你把訊號連起來、刪到這週真正做得完的那 1 件。</p>
+        <span class="block-label">為什麼不是自己亂猜</span>
+        <p>多數人累了就灌咖啡、喝雞精，頂多聽過 B 群、維他命 C、魚油、瑪卡，卻不知道怎麼開始。一般 AI 會一次丟給你 10 個標準答案；這裡只幫你把訊號連起來、刪到這週真正做得完的那 1 件，再把基礎缺口一次看清楚。</p>
         <a href="/knowledge/" class="more-link">想先看原理？到知識庫 →</a>
       </div>
     </section>
