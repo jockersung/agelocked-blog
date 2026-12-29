@@ -571,10 +571,18 @@ const description = '資料越完整，當場討論越有方向。有的填、�
           </div>
           <div class="section-body">
             <div class="check-grid">
-              {DATA_ITEMS.map((d) => (
+              {DATA_ITEMS.filter((d) => ['report', 'lipid', 'glucose', 'sleep'].includes(d.id)).map((d) => (
                 <label class="check-item"><input type="checkbox" name="have" value={d.label} data-id={d.id} data-st={d.st.join(' ')} /> {d.label}</label>
               ))}
             </div>
+            <details style="margin-top:1rem;border:1px solid var(--border);border-radius:4px;padding:.75rem 1rem;background:var(--surface);">
+              <summary style="cursor:pointer;font-size:.95rem;color:var(--teal-d);font-weight:500;">我有更多詳細數據（選填：血壓、腰圍、進階血液指標）</summary>
+              <div class="check-grid" style="margin-top:.9rem;">
+                {DATA_ITEMS.filter((d) => !['report', 'lipid', 'glucose', 'sleep'].includes(d.id)).map((d) => (
+                  <label class="check-item"><input type="checkbox" name="have" value={d.label} data-id={d.id} data-st={d.st.join(' ')} /> {d.label}</label>
+                ))}
+              </div>
+            </details>
             <div class="missing" id="missingBox">
               <div class="missing-h">依你在意的變化，還缺這些資料</div>
               <ul id="missingList"></ul>

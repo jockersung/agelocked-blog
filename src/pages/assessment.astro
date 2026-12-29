@@ -356,6 +356,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
               </svg>
               開啟 LINE，一鍵帶入送出
             </button>
+            <p style="margin:.65rem 0 0;text-align:center;font-size:.86rem;color:var(--muted);">第一次整理只給你 90 天優先順序，零推銷、不強買任何東西。</p>
             <div class="share-links">
               <button type="button" id="copyBtn" disabled>複製文字（備用）</button>
               <a href="/sample/">看起點整理示例 →</a>
@@ -437,7 +438,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
         } else if (score <= 6) {
           resultBox.classList.add('orange');
           badge.textContent = `涵蓋 ${lit} 個面向 · 消耗大於恢復`;
-          text.innerHTML = '手錶每天幫你「記帳」，健檢則是年度「快照」——把這份體感跟你的手錶趨勢或健檢方向放在一起<strong>做減法</strong>，先挑最省力的 1～2 件事調整最有感。';
+          text.innerHTML = '手錶每天幫你「記帳」，健檢則是年度「快照」——把這些日常訊號跟你的手錶趨勢或健檢方向放在一起<strong>做減法</strong>，先挑最省力的 1～2 件事調整最有感。';
         } else {
           resultBox.classList.add('red');
           badge.textContent = `涵蓋 ${lit} 個面向 · 多重透支提醒`;
