@@ -12,28 +12,20 @@ const description = '過了 40 歲，體力、睡眠、身材和外表可能慢�
 // 性健康整組與「報告上有紅字還沒處理」只在瀏覽器本機計算，不放進傳到 LINE 的訊息。
 const PARTS = [
   { st: 'body', name: '身材', items: [
-    ['腰圍悄悄變大', '吃的跟以前差不多，近一兩年褲子卻越穿越緊，肚子的肉越來越難減。'],
-    ['肌肉和衝勁流失', '力量在下降，體態開始變鬆，做事的衝勁也跟著少了。'],
-    ['壓力性進食', '壓力一大，就特別想吃甜的、重口味或宵夜。'] ] },
+    ['腰圍悄悄變大', '吃的跟以前差不多，近一兩年褲子卻越穿越緊，肚子越來越難減。'],
+    ['肌肉和衝勁流失', '力量在下降，體態變鬆，做事的衝勁也跟著少了。'] ] },
   { st: 'face', name: '臉蛋', items: [
-    ['臉上長斑', '顴骨、額頭的斑變多、變深，拍照越來越明顯。'],
-    ['看起來比實際累', '明明有睡，照片裡還是顯得疲倦、氣色差，同事會問你是不是很累。'] ] },
+    ['看起來比實際累', '明明有睡，照片裡還是顯得疲倦、氣色差，或臉上斑變明顯。'] ] },
   { st: 'sexual-health', name: '性健康', private: true, items: [
-    ['晨間反應變少', '早上醒來的自然反應，比以前少很多。'],
-    ['硬度或持久度不如以前', '以前不必想的事，現在開始在意。'],
-    ['性慾變低', '沒有那麼想了，不確定是太累還是別的原因。'] ] },
+    ['晨間反應或精力不如以前', '以前不必想的事，現在開始在意（僅本機計算，不傳入 LINE）。'] ] },
   { st: 'hair', name: '禿頭、白髮', items: [
-    ['頭頂或髮際線變薄', '拍照會刻意找角度，或洗頭時掉髮明顯變多。'],
-    ['白髮增加得很快', '一兩年內白髮明顯變多，比同齡朋友早。'] ] },
+    ['頭頂變薄或白髮變多', '洗頭掉髮明顯增加，或一兩年內白髮比同齡朋友早。'] ] },
   { st: 'heart', name: '心血管', items: [
-    ['爬樓梯會喘', '爬兩三層樓就喘，以前不會。'],
-    ['報告上有紅字還沒處理', '血脂、血糖或血壓被標示超出範圍，但一直沒有回診追蹤。', true],
-    ['家人有心臟病或中風', '父母或兄弟姊妹有心臟病、中風，或很年輕就開始吃心血管的藥。'] ] },
+    ['爬兩三層樓就喘', '以前走樓梯不覺得累，最近開始明顯喘。'],
+    ['報告上有紅字還沒處理', '血脂、血糖或血壓超出範圍，但一直沒有回診追蹤。', true] ] },
   { st: 'checkup', name: '睡眠與恢復', items: [
-    ['睡滿還是累', '週末就算補眠，週一早上起床身體依然很沉重。'],
-    ['下午續航力斷崖', '下午兩到四點腦袋像起霧，要靠咖啡才撐得過會議。'],
-    ['晚上腦袋停不下來', '躺在床上還在想工作，很難睡沉。'],
-    ['恢復期拉長', '運動後的痠痛、熬夜的疲勞、小感冒，都要比以前多好幾天才好。'] ] },
+    ['睡滿還是靠咖啡或雞精硬撐', '下午兩到四點腦袋起霧，靠咖啡、雞精才撐得過會議。'],
+    ['只聽過基礎補品不知怎麼搭', '聽過 B 群、C、魚油、瑪卡，卻不確定自己缺什麼、該從哪裡開始。'] ] },
 ];
 const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
 ---
@@ -87,9 +79,9 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       }
       .header-brand::before, .header-brand::after { content: '◆'; font-size: 0.5rem; }
       .page-title {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: clamp(2.2rem, 4vw, 3.2rem);
-        font-weight: 300; color: #fff; line-height: 1.3; margin-bottom: 1.2rem;
+        font-family: 'Noto Serif TC', serif;
+        font-size: clamp(1.8rem, 3.8vw, 2.6rem);
+        font-weight: 700; color: #fff; line-height: 1.35; margin-bottom: 1rem;
       }
       .page-title em { font-style: italic; color: #6de8df; }
       .page-desc {
@@ -117,7 +109,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
         color: var(--teal); background: var(--teal-p); padding: 0.3rem 0.6rem; 
         border-radius: 1px; display: inline-block; margin-bottom: 0.8rem;
       }
-      .cat-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--ink); margin: 0;}
+      .cat-title { font-family: 'Noto Serif TC', serif; font-size: 1.35rem; font-weight: 700; color: var(--ink); margin: 0;}
 
       /* Checkbox Items */
       .check-list { display: flex; flex-direction: column; gap: 0.8rem; }
@@ -435,14 +427,14 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
           resultBox.classList.add('green');
           badge.textContent = '目前訊號較少 · 尚有餘裕';
           text.innerHTML = '你勾選的日常變化不多。先把這幾項感受和作息記下來當基準線；若有持續不適仍建議就醫評估。';
-        } else if (score <= 6) {
+        } else if (score <= 4) {
           resultBox.classList.add('orange');
           badge.textContent = `涵蓋 ${lit} 個面向 · 消耗大於恢復`;
           text.innerHTML = '手錶每天幫你「記帳」，健檢則是年度「快照」——把這些日常訊號跟你的手錶趨勢或健檢方向放在一起<strong>做減法</strong>，先挑最省力的 1～2 件事調整最有感。';
         } else {
           resultBox.classList.add('red');
           badge.textContent = `涵蓋 ${lit} 個面向 · 多重透支提醒`;
-          text.innerHTML = '不必一次硬改十件事。先把體感、手錶恢復趨勢與作息擺在一起<strong>做減法、排順序</strong>，從最拖累恢復的 1～2 件事下手（明顯紅字或不適請先找醫師評估）。';
+          text.innerHTML = '不必一次硬改十件事。先把這些日常訊號、手錶恢復趨勢與作息擺在一起<strong>做減法、排順序</strong>，從最拖累恢復的 1～2 件事下手（明顯紅字或不適請先找醫師評估）。';
         }
         updatePartInsight(score);
       }
@@ -506,7 +498,7 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       });
 
       // 首頁勾選帶過來（/assessment/?pre=a,b,c）
-      const PREFILL = { a: '下午續航力斷崖', b: '睡滿還是累', c: '報告上有紅字還沒處理' };
+      const PREFILL = { a: '睡滿還是靠咖啡或雞精硬撐', b: '只聽過基礎補品不知怎麼搭', c: '報告上有紅字還沒處理' };
       const pre = new URLSearchParams(location.search).get('pre');
       if (pre) {
         pre.split(',').forEach(k => {
