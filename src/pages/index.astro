@@ -198,6 +198,10 @@ const SIGNALS = [
 
     <script is:inline>
       (function () {
+        var qp = new URLSearchParams(location.search);
+        if (qp.get('utm_source')) {
+          try { sessionStorage.setItem('ag_src', qp.get('utm_campaign') ? qp.get('utm_source') + '/' + qp.get('utm_campaign') : qp.get('utm_source')); } catch (e) {}
+        }
         var boxes = [].slice.call(document.querySelectorAll('[data-signal]'));
         var assessLinks = [].slice.call(document.querySelectorAll('a[href^="/assessment/"]'));
         var heroCta = document.getElementById('heroCta');

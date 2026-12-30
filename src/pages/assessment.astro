@@ -342,6 +342,17 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
               若有戴<strong>智慧手錶</strong>或近期做過<strong>健檢</strong>，送出後直接截圖睡眠／HRV 或跟我說在意的項目，我幫你一起對照排順序。
             </p>
             <p class="message-preview" id="messagePreview" aria-labelledby="previewTitle"></p>
+            <fieldset style="border:0;margin:0 0 1rem;padding:0;">
+              <legend style="font-size:.88rem;color:var(--body);margin-bottom:.45rem;font-weight:500;">我平常有戴（選填，幫你一起對照睡眠／HRV／靜止心率）：</legend>
+              <div style="display:flex;flex-wrap:wrap;gap:.45rem;">
+                {['Apple Watch', 'Garmin', 'Pixel Watch', '手環／戒指', '沒有'].map((w) => (
+                  <label class="wear-chip" style="display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .8rem;border:1px solid var(--border);border-radius:999px;background:#fff;font-size:.88rem;color:var(--ink);cursor:pointer;">
+                    <input type="radio" name="wearable" value={w} style="accent-color:var(--teal);margin:0;" />
+                    {w}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <button type="button" class="btn-line" id="lineBtn" disabled>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0">
                 <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
@@ -444,6 +455,18 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
       const copyBtn = document.getElementById('copyBtn');
       const lineBtn = document.getElementById('lineBtn');
 
+      function getLeadSource() {
+        const qp = new URLSearchParams(location.search);
+        const s = qp.get('utm_source');
+        const c = qp.get('utm_campaign');
+        if (s) {
+          const val = c ? `${s}/${c}` : s;
+          try { sessionStorage.setItem('ag_src', val); } catch {}
+          return val;
+        }
+        try { return sessionStorage.getItem('ag_src') || ''; } catch { return ''; }
+      }
+
       function updateSharePreview() {
         const groups = [];
         for (const category of document.querySelectorAll('.quiz-category')) {
@@ -452,19 +475,27 @@ const TOTAL = PARTS.reduce((n, p) => n + p.items.length, 0);
           if (answers.length) groups.push({ name: category.dataset.name, answers, total: Math.max(1, inputs.length) });
         }
         const count = groups.reduce((sum, group) => sum + group.answers.length, 0);
-        let message = '【抗老研究室 身體警報評估】\n\nJason 你好，我想把日常作息做減法，看看現階段可以先從哪一兩件事著手。';
+        const wearEl = document.querySelector('input[name="wearable"]:checked');
+        const wearLine = wearEl ? `\n穿戴裝置：${wearEl.value}` : '';
+        const srcVal = getLeadSource();
+        const srcLine = srcVal ? `\n來源：${srcVal}` : '';
+        let message = `【抗老研究室 身體警報評估】\n\nJason 你好，我想把日常作息做減法，看看現階段可以先從哪一兩件事著手。${wearLine}${srcLine}`;
         if (count) {
           const top = [...groups].sort((a, b) =>
             b.answers.length / b.total - a.answers.length / a.total || b.answers.length - a.answers.length
           )[0];
           const lines = groups.map(group => group.name + '：' + group.answers.join('、')).join('\n');
-          message = `【抗老研究室 身體警報評估】\n\n我勾了 ${count} 項（最集中：${top.name}）\n${lines}\n\n想請你幫我排個減法順序，看看最省力可以先改哪一兩件事。`;
+          message = `【抗老研究室 身體警報評估】\n\n我勾了 ${count} 項（最集中：${top.name}）\n${lines}${wearLine}\n\n想請你幫我排個減法順序，看看最省力可以先改哪一兩件事。${srcLine}`;
         }
         preview.textContent = message;
         copyStatus.textContent = '';
         copyBtn.disabled = false;
         lineBtn.disabled = false;
       }
+
+      document.querySelectorAll('input[name="wearable"]').forEach(el => {
+        el.addEventListener('change', updateSharePreview);
+      });
 
       function trackShare(eventName) {
         if (typeof gtag === 'function') gtag('event', eventName, { form: 'assessment', transport_type: 'beacon' });
